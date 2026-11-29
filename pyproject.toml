@@ -1,6 +1,6 @@
 [project]
 name = "verified-too-early"
-version = "0.1.0"
+version = "0.2.0"
 description = "Anytime-valid testing of scale-dependent ML claims."
 readme = "README.md"
 license = "MIT"
@@ -12,6 +12,7 @@ dependencies = [
     "scipy>=1.11",
     "pandas>=2.1",
     "matplotlib>=3.8",
+    "huggingface-hub>=0.24",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -50,7 +51,7 @@ select = ["E", "F", "W", "I", "B", "UP", "NPY", "RUF"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
 
 [[tool.mypy.overrides]]
 module = ["scipy.*", "matplotlib.*"]
@@ -59,3 +60,4 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+pythonpath = ["tests"]

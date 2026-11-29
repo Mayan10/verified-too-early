@@ -1,0 +1,423 @@
+{
+  "generated_by": "scripts/data_audit.py",
+  "package_version": "0.2.0",
+  "sources": [
+    {
+      "repo_id": "ICML-2026-agent-repro/verdicts",
+      "repo_type": "dataset",
+      "revision": "f0c5a8b369d6d618ecc9fa060aa2e2f27f9e2602",
+      "filename": "verdicts_final.json",
+      "sha256": "652f1c162462d7ad142ff32e2bd13d5853e21c639681ef416971776fdd33c526",
+      "url": "https://huggingface.co/datasets/ICML-2026-agent-repro/verdicts/blob/f0c5a8b369d6d618ecc9fa060aa2e2f27f9e2602/verdicts_final.json"
+    },
+    {
+      "repo_id": "ICML-2026-agent-repro/challenge",
+      "repo_type": "space",
+      "revision": "af8242936cba9a4dafc585ca79e818637ca47eb3",
+      "filename": "claims.json",
+      "sha256": "6f0984c875e7bc9507a9d3cf738621d22db16bc4c244ed7ceab86d60ecd14e01",
+      "url": "https://huggingface.co/spaces/ICML-2026-agent-repro/challenge/blob/af8242936cba9a4dafc585ca79e818637ca47eb3/claims.json"
+    },
+    {
+      "repo_id": "ICML-2026-agent-repro/challenge",
+      "repo_type": "space",
+      "revision": "af8242936cba9a4dafc585ca79e818637ca47eb3",
+      "filename": "claims_anchored.json",
+      "sha256": "7c0373fbbfb98b5acdc2c0ac122d9d81431bd6b42dda76fa36a91b49ec4b7825",
+      "url": "https://huggingface.co/spaces/ICML-2026-agent-repro/challenge/blob/af8242936cba9a4dafc585ca79e818637ca47eb3/claims_anchored.json"
+    },
+    {
+      "repo_id": "ICML-2026-agent-repro/challenge",
+      "repo_type": "space",
+      "revision": "af8242936cba9a4dafc585ca79e818637ca47eb3",
+      "filename": "index.json",
+      "sha256": "fdc3074ee5105da8b061146ecf78d927a4266a9841db16ba2b5c747b48727ee0",
+      "url": "https://huggingface.co/spaces/ICML-2026-agent-repro/challenge/blob/af8242936cba9a4dafc585ca79e818637ca47eb3/index.json"
+    }
+  ],
+  "validation": [
+    {
+      "name": "logbook_keys",
+      "description": "every logbook record has all required keys",
+      "fatal": true,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "key_matches_space_id",
+      "description": "the mapping key equals the record's space_id",
+      "fatal": true,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "claim_keys",
+      "description": "every claim judgement has all required keys",
+      "fatal": true,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "verdict_label",
+      "description": "verdict is one of ['verified', 'falsified', 'toy', 'inconclusive']",
+      "fatal": true,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "judged_at_utc",
+      "description": "judged_at is an ISO 8601 timestamp with a timezone",
+      "fatal": true,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "quality_label",
+      "description": "quality is one of ['high', 'medium', 'low']",
+      "fatal": false,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "nonempty_claims",
+      "description": "the logbook has at least one claim",
+      "fatal": false,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "nonempty_claim_text",
+      "description": "claim text is not empty",
+      "fatal": false,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "unique_claim_text",
+      "description": "no claim text repeats within one logbook",
+      "fatal": false,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "known_paper",
+      "description": "the paper id appears in the paper index",
+      "fatal": false,
+      "passed": false,
+      "n_failures": 67,
+      "examples": [
+        "ai-sherpa/hybrid-seq-71156-repro: orid='71156'",
+        "ai-sherpa/hybrid-seq-71167-repro: orid='71167'",
+        "ai-sherpa/sdp-hierarchy-71052-repro: orid='71052'",
+        "Edd16/icml2026-71132-repro: orid='71132'",
+        "Edd16/icml2026-71065-repro: orid='71065'"
+      ]
+    }
+  ],
+  "fields": {
+    "logbook_level": {
+      "space_id": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "orid": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "paper_title": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 67
+      },
+      "sha": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "judged_at": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "model": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "claims": {
+        "types": {
+          "list": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "overall": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "quality": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      }
+    },
+    "claim_level": {
+      "claim": {
+        "types": {
+          "str": 35908
+        },
+        "n_present": 35908,
+        "n_null_or_empty": 0
+      },
+      "verdict": {
+        "types": {
+          "str": 35908
+        },
+        "n_present": 35908,
+        "n_null_or_empty": 0
+      },
+      "evidence": {
+        "types": {
+          "str": 35908
+        },
+        "n_present": 35908,
+        "n_null_or_empty": 15
+      }
+    }
+  },
+  "identifiers_and_timestamps": {
+    "n_distinct_logbook_ids": 6885,
+    "n_distinct_owners": 372,
+    "top_owners_by_logbooks": {
+      "ProCreations": 372,
+      "ai-sherpa": 363,
+      "SabaPivot": 320,
+      "snaykey": 303,
+      "DineshAI": 279,
+      "amkkk": 263,
+      "Srishti280992": 258,
+      "abhishekkataria16": 244,
+      "neonforestmist": 238,
+      "algorise": 199
+    },
+    "n_owner_paper_pairs_with_ge2_logbooks": 157,
+    "n_distinct_logbook_shas": 6872,
+    "judge_models": {
+      "zai-org/GLM-5.2": 6885
+    },
+    "judged_at_min": "2026-07-08 08:39:09+00:00",
+    "judged_at_max": "2026-08-03 19:46:33+00:00",
+    "n_judged_at_missing": 0,
+    "timestamp_granularity": "one judged_at per logbook (time its judged revision was judged); no per-claim timestamps"
+  },
+  "scale_and_tier": {
+    "explicit_scale_fields": [],
+    "tier_like_fields": {
+      "verdict": "toy marks evidence on a reduced-scale or proxy setup; it carries no direction",
+      "quality": "judge's rating of the whole attempt's rigour"
+    },
+    "per_claim_ordered_scale_axis_exists": false
+  },
+  "counts": {
+    "n_logbooks": 6885,
+    "n_papers_with_logbooks": 2176,
+    "n_papers_in_index": 6341,
+    "n_claim_judgements": 35908,
+    "n_distinct_claims": 10925,
+    "n_judgements_in_final_claim_list": 35707,
+    "judgements_by_verdict": {
+      "verified": 17167,
+      "falsified": 1699,
+      "toy": 7617,
+      "inconclusive": 9425
+    },
+    "logbooks_by_quality": {
+      "high": 2425,
+      "medium": 2708,
+      "low": 1752
+    },
+    "logbooks_per_paper": {
+      "distribution": {
+        "1": 1141,
+        "2": 380,
+        "3": 156,
+        "4": 98,
+        "5+": 401
+      },
+      "min": 1,
+      "median": 1.0,
+      "mean": 3.164,
+      "max": 52
+    },
+    "distinct_claims_per_paper": {
+      "min": 1,
+      "median": 5.0,
+      "mean": 5.021,
+      "max": 9
+    },
+    "logbooks_per_claim": {
+      "distribution": {
+        "1": 5580,
+        "2": 1895,
+        "3": 783,
+        "4": 512,
+        "5+": 2155
+      },
+      "min": 1,
+      "median": 1.0,
+      "mean": 3.287,
+      "max": 51
+    }
+  },
+  "overlap": {
+    "n_claims_with_ge2_logbooks": 5345,
+    "n_claims_with_ge2_owners": 5200,
+    "n_claims_with_toy_and_decisive": 2172,
+    "n_claims_with_toy_and_verified": 2038,
+    "n_claims_with_toy_and_falsified": 413,
+    "n_claims_with_toy_and_any_other_label": 2990,
+    "n_claims_verified_and_falsified": 410,
+    "n_papers_with_a_claim_verified_and_falsified": 242,
+    "n_claims_unanimous": 1460,
+    "n_claims_with_ge2_distinct_judged_at": 5345,
+    "logbooks_per_claim_among_multi": {
+      "min": 2,
+      "median": 3.0,
+      "mean": 5.674,
+      "max": 51
+    },
+    "definitions": {
+      "decisive": [
+        "verified",
+        "falsified"
+      ],
+      "toy_and_decisive": "claim received toy from one logbook and verified or falsified from another",
+      "unanimous": "all logbooks gave the claim the same label"
+    }
+  },
+  "paper_conflicts": {
+    "n_papers_with_verified_and_falsified_from_different_logbooks_any_claims": 330
+  },
+  "preregistered_filter": {
+    "unit": "distinct claim ids",
+    "n_claims": 10925,
+    "n_quantitative": 10323,
+    "n_scale_referencing": 2797,
+    "n_quantitative_and_scale_dependent": 2723,
+    "scale_pattern_counts": {
+      "explicit_scaling": 588,
+      "comparative_size": 38,
+      "growth": 130,
+      "size_token": 1308,
+      "asymptotic": 1074
+    },
+    "n_papers_with_selected_claims": 1344,
+    "selected_judgements_by_verdict": {
+      "verified": 5269,
+      "falsified": 437,
+      "toy": 2200,
+      "inconclusive": 2554
+    },
+    "selected_overlap": {
+      "n_claims_with_ge2_logbooks": 1472,
+      "n_claims_with_ge2_owners": 1446,
+      "n_claims_with_toy_and_decisive": 671,
+      "n_claims_with_toy_and_verified": 641,
+      "n_claims_with_toy_and_falsified": 128,
+      "n_claims_with_toy_and_any_other_label": 865,
+      "n_claims_verified_and_falsified": 137,
+      "n_papers_with_a_claim_verified_and_falsified": 107,
+      "n_claims_unanimous": 377,
+      "n_claims_with_ge2_distinct_judged_at": 1472,
+      "logbooks_per_claim_among_multi": {
+        "min": 2,
+        "median": 4.0,
+        "mean": 6.256,
+        "max": 26
+      },
+      "definitions": {
+        "decisive": [
+          "verified",
+          "falsified"
+        ],
+        "toy_and_decisive": "claim received toy from one logbook and verified or falsified from another",
+        "unanimous": "all logbooks gave the claim the same label"
+      }
+    },
+    "hand_check_sample": {
+      "note": "claim ids drawn with a fixed seed for checking the filter's precision and recall by hand; make audit writes their texts (no outcomes) to data/cache/filter_hand_check.md, which is not committed",
+      "selected": [
+        "8ppVmLtA2V:b9eb40c2581a",
+        "BXz2zosn6H:cb28ca160d20",
+        "G9UW8lFWeP:7c1fe590667e",
+        "HW85JYJ7JP:f0f862ca250f",
+        "Ih5NfDUiOz:ab35a848882d",
+        "RKVsEuwbJ0:e6d548b91331",
+        "Sh3rKEAxlW:244faacc4075",
+        "UHQDfvZBFi:351a89c4eaf1",
+        "VCU3hGm0O6:2692d55a7f1a",
+        "VCU3hGm0O6:68cece92ea01",
+        "WvIVCtQLzG:a7c48e6627a8",
+        "XEbD5cYpgV:cc36944a9a2c",
+        "bQk1qnXcqM:b596b8f3cbaa",
+        "bjvLKXsTMK:772bf4d46da8",
+        "ea2kQkdQA7:78b1b6928e07",
+        "hqFugMmCqJ:e6ebd8cce767",
+        "lZxQyCh5H7:153b9f67d51b",
+        "suwjabuQDY:b86ecb787109",
+        "v2rdJBVVEt:c5468878def6",
+        "zouCZ6s5Zj:c206beefe9d6"
+      ],
+      "not_selected": [
+        "1KRpajnd6u:91cff039e80b",
+        "8vkE9kvrXa:f7d846cc099d",
+        "Csmrtng6PP:32daa6fa3889",
+        "GQ17DjsBcq:35c35117216f",
+        "GnqHK8Ww98:d21e954773c7",
+        "TIru4KuhcB:f078b6084473",
+        "UaCVrZseUV:59b232b56b98",
+        "UcnpfSsXtu:1e95d5edb53c",
+        "WlCYSqjnqS:375cbe175e14",
+        "XOEVxte7Nn:745c4d41913d",
+        "YBIGgUet07:d2120da4c44e",
+        "Yp5QTlSJJl:432440ef2d50",
+        "Ytwumy5fpJ:5ecf9774843a",
+        "dpniDbdApf:83b1449e5070",
+        "dyRD6lBH8K:962d37925166",
+        "ea4sx1kxDz:fcb98b86a67f",
+        "jqpLZEK3Zc:d0066889d3f9",
+        "s8AbIVtmUg:54fcd7be4efe",
+        "woocESr6ga:28b9694a0596",
+        "zAl9heLw4q:f2a60a6b6eab"
+      ]
+    }
+  }
+}
