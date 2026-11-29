@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+.env
+.env.*
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Data: raw and cached data are fetched by scripts/download_data.py, never committed
+data/raw/
+data/cache/
+*.parquet
+*.arrow
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# Secrets
+*.pem
+*.key
+secrets.*
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local tool configuration (never committed)
+.claude/
+CLAUDE.md
