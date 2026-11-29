@@ -190,6 +190,42 @@ claims within a paper are dependent.
 **Status: DECIDED 2026-11-30.** The metric definitions are in the "Metrics" section below. They
 were written before any simulation or real-data experiment was run.
 
+## Pre-registered claim filter (fixed 2026-11-30)
+
+Required by Q1 item 5 and Q2. The rule uses **only the claim text**, never the verdict, the
+evidence text, or the logbook. It was written and committed before any per-claim outcome was
+tabulated against it. (During data discovery, the overall label totals and about twenty claim
+texts were seen; nothing was cross-tabulated with this rule.) It is a coarse screen, not a
+classifier with known accuracy; its precision should be checked by hand on a random sample before
+it is used to select Track C cases.
+
+Matching is case-insensitive on the claim text.
+
+**Quantitative (Q)** if either holds:
+
+- the text contains a digit, or
+- the text contains a quantitative comparison word: `outperform`, `improv`, `better`, `worse`,
+  `higher`, `lower`, `faster`, `slower`, `reduc`, `increas`, `decreas`, `exceed`, `surpass`,
+  `accuracy`, `error`, `loss`, `speedup`, `gain`, `rate`, `bound`, `complexity`, `regret`.
+
+**Scale-referencing (S)** if any of these patterns matches:
+
+1. explicit scaling language: the word `scale`, `scales`, `scaled`, `scaling`;
+2. a comparative of size applied to a scale object: `larger|smaller|bigger|deeper|wider|more`
+   followed by `model(s)`, `network(s)`, `dataset(s)`, `data`, `batch(es)`, `budget(s)`,
+   `context`, `parameters`, `compute`, `layers`;
+3. growth phrasing: `as <one or two words> grows|increases|decreases`, `with increasing|growing`,
+   `grows`, `growth`;
+4. a model or data size token: a number followed by `B`, `M`, `K` or `T` as a unit (for example
+   `7B`, `1.3B`, `125M`), or the words `billion`, `million`, `parameters`, `tokens`, `FLOPs`;
+5. asymptotic or rate language: `asymptotic`, `power law` or `power-law`, `polylog`,
+   `sublinear`, `superlinear`, `linear in`, `quadratic in`, `exponential in`, `logarithmic`,
+   `log(`, `O(`, `Õ(`, `Θ(`.
+
+A claim is **quantitative and scale-dependent** if it is both Q and S. The exact regular
+expressions live in `src/verified_too_early/data/claim_filter.py`, and that module's tests pin them
+to the rule above.
+
 ## Phase 3 design (decided 2026-11-30)
 
 There is no native scale sequence assumed in the verdict data, so Phase 3 has three tracks, each
