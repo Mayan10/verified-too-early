@@ -36,8 +36,14 @@ with predictable plug-in bets $\lambda_t = \sqrt{2 \log(2/\alpha) / (\hat\sigma^
 capped at $c/m$ and $c/(1-m)$ (here $c = 1/2$). At the true mean, the hedged capital is a test
 supermartingale, so Ville's inequality gives coverage. Because it adapts to the variance, it is
 typically much tighter than Hoeffding. It is computed on a grid of 1,000 candidate means, padded
-by half a grid cell. (This repository reports the average of the two capitals; Waudby-Smith and
-Ramdas also allow a maximum, which gives a slightly different set.)
+by half a grid cell, and reported as the hull of the non-excluded points (conservative if that
+set is not an interval).
+
+Waudby-Smith and Ramdas (2024) state the hedged capital as the maximum
+$\max\{\theta K_t^{+}, (1-\theta) K_t^{-}\}$ (TODO: verify against the paper). This repository
+uses the average $\theta K_t^{+} + (1-\theta) K_t^{-}$ with $\theta = 1/2$. The average is a
+mixture of two test supermartingales, so it is itself one at the true mean and coverage holds;
+it is never smaller than the maximum, so it excludes at least as many candidates.
 
 ## Scale-local confidence sequence (Q5, guarantee layer)
 
