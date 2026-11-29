@@ -13,4 +13,4 @@ Citations are only included when the reference is certain; anything uncertain is
 | [`e_processes.md`](e_processes.md) | betting and mixture e-processes, Ville's inequality | written |
 | [`confidence_sequences.md`](confidence_sequences.md) | anytime-valid confidence sequences | written |
 | [`decision_rule.md`](decision_rule.md) | when a claim is declared verified | written |
-| `simulations.md` | simulation design | Phase 2 |
+| [`simulations.md`](simulations.md) | simulation design (fixed before running) | written |
