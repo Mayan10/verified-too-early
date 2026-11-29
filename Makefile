@@ -9,8 +9,8 @@ RUN := $(UV) run
 setup:  ## Create the virtual environment from uv.lock
 	$(UV) sync --locked
 
-data:  ## Fetch the reproduction verdict data into data/raw/
-	@echo "make data: not implemented yet (Phase 1, data layer)" >&2; exit 1
+data:  ## Fetch the pinned reproduction verdict data into data/raw/
+	$(RUN) python scripts/download_data.py
 
 test:  ## Run the unit tests
 	$(RUN) pytest
