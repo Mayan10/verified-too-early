@@ -1,0 +1,543 @@
+{
+  "generated_by": "scripts/data_audit.py",
+  "package_version": "0.1.0",
+  "sources": [
+    {
+      "repo_id": "ICML-2026-agent-repro/verdicts",
+      "repo_type": "dataset",
+      "revision": "f0c5a8b369d6d618ecc9fa060aa2e2f27f9e2602",
+      "filename": "verdicts_final.json",
+      "sha256": "652f1c162462d7ad142ff32e2bd13d5853e21c639681ef416971776fdd33c526",
+      "url": "https://huggingface.co/datasets/ICML-2026-agent-repro/verdicts/blob/f0c5a8b369d6d618ecc9fa060aa2e2f27f9e2602/verdicts_final.json"
+    },
+    {
+      "repo_id": "ICML-2026-agent-repro/challenge",
+      "repo_type": "space",
+      "revision": "af8242936cba9a4dafc585ca79e818637ca47eb3",
+      "filename": "claims.json",
+      "sha256": "6f0984c875e7bc9507a9d3cf738621d22db16bc4c244ed7ceab86d60ecd14e01",
+      "url": "https://huggingface.co/spaces/ICML-2026-agent-repro/challenge/blob/af8242936cba9a4dafc585ca79e818637ca47eb3/claims.json"
+    },
+    {
+      "repo_id": "ICML-2026-agent-repro/challenge",
+      "repo_type": "space",
+      "revision": "af8242936cba9a4dafc585ca79e818637ca47eb3",
+      "filename": "claims_anchored.json",
+      "sha256": "7c0373fbbfb98b5acdc2c0ac122d9d81431bd6b42dda76fa36a91b49ec4b7825",
+      "url": "https://huggingface.co/spaces/ICML-2026-agent-repro/challenge/blob/af8242936cba9a4dafc585ca79e818637ca47eb3/claims_anchored.json"
+    },
+    {
+      "repo_id": "ICML-2026-agent-repro/challenge",
+      "repo_type": "space",
+      "revision": "af8242936cba9a4dafc585ca79e818637ca47eb3",
+      "filename": "index.json",
+      "sha256": "fdc3074ee5105da8b061146ecf78d927a4266a9841db16ba2b5c747b48727ee0",
+      "url": "https://huggingface.co/spaces/ICML-2026-agent-repro/challenge/blob/af8242936cba9a4dafc585ca79e818637ca47eb3/index.json"
+    }
+  ],
+  "validation": [
+    {
+      "name": "logbook_keys",
+      "description": "every logbook record has all required keys",
+      "fatal": true,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "key_matches_space_id",
+      "description": "the mapping key equals the record's space_id",
+      "fatal": true,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "claim_keys",
+      "description": "every claim judgement has all required keys",
+      "fatal": true,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "verdict_label",
+      "description": "verdict is one of ['verified', 'falsified', 'toy', 'inconclusive']",
+      "fatal": true,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "judged_at_utc",
+      "description": "judged_at is an ISO 8601 timestamp with a timezone",
+      "fatal": true,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "quality_label",
+      "description": "quality is one of ['high', 'medium', 'low']",
+      "fatal": false,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "nonempty_claims",
+      "description": "the logbook has at least one claim",
+      "fatal": false,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "nonempty_claim_text",
+      "description": "claim text is not empty",
+      "fatal": false,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "unique_claim_text",
+      "description": "no claim text repeats within one logbook",
+      "fatal": false,
+      "passed": true,
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "name": "known_paper",
+      "description": "the paper id appears in the paper index",
+      "fatal": false,
+      "passed": false,
+      "n_failures": 67,
+      "examples": [
+        "ai-sherpa/hybrid-seq-71156-repro: orid='71156'",
+        "ai-sherpa/hybrid-seq-71167-repro: orid='71167'",
+        "ai-sherpa/sdp-hierarchy-71052-repro: orid='71052'",
+        "Edd16/icml2026-71132-repro: orid='71132'",
+        "Edd16/icml2026-71065-repro: orid='71065'"
+      ]
+    }
+  ],
+  "fields": {
+    "logbook_level": {
+      "space_id": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "orid": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "paper_title": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 67
+      },
+      "sha": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "judged_at": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "model": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "claims": {
+        "types": {
+          "list": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "overall": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      },
+      "quality": {
+        "types": {
+          "str": 6885
+        },
+        "n_present": 6885,
+        "n_null_or_empty": 0
+      }
+    },
+    "claim_level": {
+      "claim": {
+        "types": {
+          "str": 35908
+        },
+        "n_present": 35908,
+        "n_null_or_empty": 0
+      },
+      "verdict": {
+        "types": {
+          "str": 35908
+        },
+        "n_present": 35908,
+        "n_null_or_empty": 0
+      },
+      "evidence": {
+        "types": {
+          "str": 35908
+        },
+        "n_present": 35908,
+        "n_null_or_empty": 15
+      }
+    }
+  },
+  "identifiers_and_timestamps": {
+    "n_distinct_logbook_ids": 6885,
+    "n_distinct_owners": 372,
+    "top_owners_by_logbooks": {
+      "ProCreations": 372,
+      "ai-sherpa": 363,
+      "SabaPivot": 320,
+      "snaykey": 303,
+      "DineshAI": 279,
+      "amkkk": 263,
+      "Srishti280992": 258,
+      "abhishekkataria16": 244,
+      "neonforestmist": 238,
+      "algorise": 199
+    },
+    "n_owner_paper_pairs_with_ge2_logbooks": 157,
+    "n_distinct_logbook_shas": 6872,
+    "judge_models": {
+      "zai-org/GLM-5.2": 6885
+    },
+    "judged_at_min": "2026-07-08 08:39:09+00:00",
+    "judged_at_max": "2026-08-03 19:46:33+00:00",
+    "n_judged_at_missing": 0,
+    "timestamp_granularity": "one judged_at per logbook (time its judged revision was judged); no per-claim timestamps"
+  },
+  "scale_and_tier": {
+    "explicit_scale_fields": [],
+    "tier_like_fields": {
+      "verdict": "toy marks evidence on a reduced-scale or proxy setup; it carries no direction",
+      "quality": "judge's rating of the whole attempt's rigour"
+    },
+    "per_claim_ordered_scale_axis_exists": false
+  },
+  "counts": {
+    "n_logbooks": 6885,
+    "n_papers_with_logbooks": 2176,
+    "n_papers_in_index": 6341,
+    "n_claim_judgements": 35908,
+    "n_distinct_claims": 10925,
+    "n_judgements_in_final_claim_list": 35707,
+    "judgements_by_verdict": {
+      "verified": 17167,
+      "falsified": 1699,
+      "toy": 7617,
+      "inconclusive": 9425
+    },
+    "logbooks_by_quality": {
+      "high": 2425,
+      "medium": 2708,
+      "low": 1752
+    },
+    "logbooks_per_paper": {
+      "distribution": {
+        "1": 1141,
+        "2": 380,
+        "3": 156,
+        "4": 98,
+        "5+": 401
+      },
+      "min": 1,
+      "median": 1.0,
+      "mean": 3.164,
+      "max": 52
+    },
+    "distinct_claims_per_paper": {
+      "min": 1,
+      "median": 5.0,
+      "mean": 5.021,
+      "max": 9
+    },
+    "logbooks_per_claim": {
+      "distribution": {
+        "1": 5580,
+        "2": 1895,
+        "3": 783,
+        "4": 512,
+        "5+": 2155
+      },
+      "min": 1,
+      "median": 1.0,
+      "mean": 3.287,
+      "max": 51
+    }
+  },
+  "overlap": {
+    "n_claims_with_ge2_logbooks": 5345,
+    "n_claims_with_ge2_owners": 5200,
+    "n_claims_with_toy_and_decisive": 2172,
+    "n_claims_with_toy_and_verified": 2038,
+    "n_claims_with_toy_and_falsified": 413,
+    "n_claims_with_toy_and_any_other_label": 2990,
+    "n_claims_verified_and_falsified": 410,
+    "n_papers_with_a_claim_verified_and_falsified": 242,
+    "n_claims_unanimous": 1460,
+    "n_claims_with_ge2_distinct_judged_at": 5345,
+    "logbooks_per_claim_among_multi": {
+      "min": 2,
+      "median": 3.0,
+      "mean": 5.674,
+      "max": 51
+    },
+    "definitions": {
+      "decisive": [
+        "verified",
+        "falsified"
+      ],
+      "toy_and_decisive": "claim received toy from one logbook and verified or falsified from another",
+      "unanimous": "all logbooks gave the claim the same label"
+    }
+  },
+  "paper_conflicts": {
+    "n_papers_with_verified_and_falsified_from_different_logbooks_any_claims": 330
+  },
+  "preregistered_filter": {
+    "unit": "distinct claim ids",
+    "n_claims": 10925,
+    "n_quantitative": 10323,
+    "n_scale_referencing": 2797,
+    "n_quantitative_and_scale_dependent": 2723,
+    "scale_pattern_counts": {
+      "explicit_scaling": 588,
+      "comparative_size": 38,
+      "growth": 130,
+      "size_token": 1308,
+      "asymptotic": 1074
+    },
+    "n_papers_with_selected_claims": 1344,
+    "selected_judgements_by_verdict": {
+      "verified": 5269,
+      "falsified": 437,
+      "toy": 2200,
+      "inconclusive": 2554
+    },
+    "selected_overlap": {
+      "n_claims_with_ge2_logbooks": 1472,
+      "n_claims_with_ge2_owners": 1446,
+      "n_claims_with_toy_and_decisive": 671,
+      "n_claims_with_toy_and_verified": 641,
+      "n_claims_with_toy_and_falsified": 128,
+      "n_claims_with_toy_and_any_other_label": 865,
+      "n_claims_verified_and_falsified": 137,
+      "n_papers_with_a_claim_verified_and_falsified": 107,
+      "n_claims_unanimous": 377,
+      "n_claims_with_ge2_distinct_judged_at": 1472,
+      "logbooks_per_claim_among_multi": {
+        "min": 2,
+        "median": 4.0,
+        "mean": 6.256,
+        "max": 26
+      },
+      "definitions": {
+        "decisive": [
+          "verified",
+          "falsified"
+        ],
+        "toy_and_decisive": "claim received toy from one logbook and verified or falsified from another",
+        "unanimous": "all logbooks gave the claim the same label"
+      }
+    },
+    "hand_check_sample": {
+      "note": "claim texts only, drawn with a fixed seed, for checking the filter's precision and recall by hand; no outcomes included",
+      "selected": [
+        {
+          "claim_id": "8ppVmLtA2V:b9eb40c2581a",
+          "claim_text": "Mem-T reduces inference tokens per query by approximately 24.45% relative to GAM while maintaining superior accuracy on the same benchmarks (Section 4.2)."
+        },
+        {
+          "claim_id": "BXz2zosn6H:cb28ca160d20",
+          "claim_text": "Token Sparse Attention uses a two-stage compress-then-decompress design (Section 2.2): it first selects a per-head subset of query/key/value tokens to reduce attention complexity from O(L^2 d) to O(L'^2 d), then scatters the compressed attention output back to the original sequence positions via residual connections, allowing tokens to be reconsidered across layers."
+        },
+        {
+          "claim_id": "G9UW8lFWeP:7c1fe590667e",
+          "claim_text": "A last-layer Laplace approximation on the actor loss (Eq. 6) is proven to yield a standard Bayesian posterior over policy parameters, in contrast to ELBO-based uncertainty estimation approaches (Theorem 3.4)."
+        },
+        {
+          "claim_id": "HW85JYJ7JP:f0f862ca250f",
+          "claim_text": "For cardinality constraints in the fully dynamic setting (supporting both insertions and deletions), the ConsistentCardinality algorithm achieves a (1/2 \u2212 3\u03b5)-approximation with O(1/\u03b5\u00b2) consistency (Theorem 5.1)."
+        },
+        {
+          "claim_id": "Ih5NfDUiOz:ab35a848882d",
+          "claim_text": "The O(1/N) variance decay is empirically confirmed across three data modalities: ResNet image concepts such as 'striped' and 'dotted' (Figure 2, Section 5.1), the UCI Adult tabular dataset with gender concepts (Section 5.2, Appendix A.2), and IMDB sentiment text concepts across BERT layers (Section 5.3, Appendix A.3)."
+        },
+        {
+          "claim_id": "RKVsEuwbJ0:e6d548b91331",
+          "claim_text": "The analysis requires only Holder continuity of the GP kernel with parameters L>0 and alpha in (0,1] (Assumption 3.4), removing prior requirements of four-times-differentiable kernels (Section 3, Assumption 3.4)."
+        },
+        {
+          "claim_id": "Sh3rKEAxlW:244faacc4075",
+          "claim_text": "MDN is evaluated at 1.3B parameters trained on 100B tokens against Transformers, Mamba2, and GDN, reporting perplexity, commonsense reasoning, and in-context retrieval metrics (Section 4.2, Table 2)."
+        },
+        {
+          "claim_id": "UHQDfvZBFi:351a89c4eaf1",
+          "claim_text": "Theorem 4.3 gives a min-max (deterministic-equivalent) formulation of the limiting asymptotics via an objective involving the Moreau envelope, enabling approximation of the mean and covariance of the high-dimensional ERM estimator \u03b8\u0302 (Theorem 4.3)."
+        },
+        {
+          "claim_id": "VCU3hGm0O6:2692d55a7f1a",
+          "claim_text": "On three real-world LLM-as-a-judge datasets (Relevance, Toxicity, Summarization) using six LLM judges (Claude Sonnet/Haiku 4.5, gpt-oss-120b, Llama variants, DeepSeek-R1), the class-dependent Ising aggregator attains test accuracies of 0.90, 0.79, and 0.68 respectively, exceeding the CI-weighted-majority-vote baseline's 0.82, 0.72, and 0.61 (Table 1, Section 4)."
+        },
+        {
+          "claim_id": "VCU3hGm0O6:68cece92ea01",
+          "claim_text": "Theorem 2 extends the separation to settings with informative marginals, showing CI-based aggregation remains bounded away from Bayes-optimal performance asymptotically even when each individual judge outperforms random guessing (Theorem 2)."
+        },
+        {
+          "claim_id": "WvIVCtQLzG:a7c48e6627a8",
+          "claim_text": "The YouTube-SBS dataset comprises 423 stereo videos at 1920x1080 resolution containing over 7 million stereo pairs, used for training and benchmarking (Section 3, Table 1)."
+        },
+        {
+          "claim_id": "XEbD5cYpgV:cc36944a9a2c",
+          "claim_text": "Theorem 1 bounds the bias of the truncated difference-in-Q's (Truncated DQ / TPG) estimator by O(k\u00b2\u03b4\u00b2M + \u03b3\u1d4f/(1-\u03b3)\u00b7\u03b4M) and its variance by O((k+1)\u00b3M\u00b2/T + \u03b3(k+1)\u00b2M\u00b2/(T(1-\u03b3))), where k is the truncation depth, \u03b4 measures nonstationarity, and \u03b3 is the discount factor (Section 3, Theorem 1)."
+        },
+        {
+          "claim_id": "bQk1qnXcqM:b596b8f3cbaa",
+          "claim_text": "LMD keeps weight norms controlled during training (55.2\u00b10.1) compared to AdamW's much larger and unstable norms (260.7\u00b10.5), and trains a 124M-parameter GPT-2 on OpenWebText to a validation loss of 2.925\u00b10.006 (full precision) and 2.927\u00b10.002 with MXFP6 forward passes, whereas AdamW's perplexity degrades sharply under low precision (Table 1, Figure 1)."
+        },
+        {
+          "claim_id": "bjvLKXsTMK:772bf4d46da8",
+          "claim_text": "Proposition 2.4 shows VC-2-FWL converges in O((n^3 + nnz(A)) log n) time, which is asymptotically competitive with interior-point methods that require O(n^3.5 log(1/epsilon)) (Proposition 2.4)."
+        },
+        {
+          "claim_id": "ea2kQkdQA7:78b1b6928e07",
+          "claim_text": "On quartile classification, providing format examples alone (Alpaca+Q) achieves a 25.8-point lift versus Tabula-8B's 34.0-point lift, closing 71.3% of the 28.5-point gap, with the residual 8.2 points concentrated on contaminated stock/financial datasets (Section 4.3.2, Table 5)."
+        },
+        {
+          "claim_id": "hqFugMmCqJ:e6ebd8cce767",
+          "claim_text": "BFM-SWM attains an improved approximation ratio of 0.0877 for monotone submodular welfare functions and runs in O(n log(OPT/\u03b5)) time (Theorem 4.10, Theorem 4.1)."
+        },
+        {
+          "claim_id": "lZxQyCh5H7:153b9f67d51b",
+          "claim_text": "Proposition 3.6 shows that sampling from the intermediate conditional distribution \u03bd_{t|z} becomes exponentially easier as t \u2192 0, with Wasserstein-1 distance to the target scaling linearly in t for the linear interpolant case (Section 3, Proposition 3.6)"
+        },
+        {
+          "claim_id": "suwjabuQDY:b86ecb787109",
+          "claim_text": "Theorem 3.4 proves clustered dirty-label poisoning induces a rank-one spike in the input Gauss-Newton/Hessian, \u039bGN(x0)=Rk(x0,\u03b6)(\u0394f(x0))\u00b2, with magnitude scaling quadratically with the poisoning efficacy \u0394f(x0) (Theorem 3.4)."
+        },
+        {
+          "claim_id": "v2rdJBVVEt:c5468878def6",
+          "claim_text": "The proposed Neighbor-Type-aware Sampled Softmax (NT-SSM) loss, using bidirectional contrastive objectives with type-specific coefficients, improves NDCG@20 on MovieLens-1M from 0.2648 (SSM baseline) to 0.3216, a 21.45% relative gain (Section 7, Table 1)."
+        },
+        {
+          "claim_id": "zouCZ6s5Zj:c206beefe9d6",
+          "claim_text": "The best LLM agent (Qwen3-8B, 1.01% relative makespan gap) is statistically indistinguishable from the best hand-crafted priority dispatching rule (LIFO+LIT, 1.11% gap), with a paired difference of -0.099 percentage points (95% CI [-0.531, 0.389]) (Table 5, Table 6)."
+        }
+      ],
+      "not_selected": [
+        {
+          "claim_id": "1KRpajnd6u:91cff039e80b",
+          "claim_text": "On the spinodal decomposition experiment, a FluxNet model trained to take steps of 1000*dt achieves a 17.3x rollout speedup relative to the base timestep while preserving two-point correlation statistics of the simulated microstructure (Table 5)."
+        },
+        {
+          "claim_id": "8vkE9kvrXa:f7d846cc099d",
+          "claim_text": "Corollary 3.3 shows no function g maps CKA values to head Fisher alignment across task pairs, and empirically CKA correlates only weakly with head Fisher alignment (Pearson 0.43, Spearman 0.45) (Table 5, Appendix A)."
+        },
+        {
+          "claim_id": "Csmrtng6PP:32daa6fa3889",
+          "claim_text": "On WebVision-50, CARE+LA achieves 85.3% test accuracy (Table 5)."
+        },
+        {
+          "claim_id": "GQ17DjsBcq:35c35117216f",
+          "claim_text": "Theorem 1 (Coverage) establishes that K=N-1 overlapping windows of size 4 and stride 2 are necessary and sufficient to cover any (2N-2):2N sparse block (Theorem 1)."
+        },
+        {
+          "claim_id": "GnqHK8Ww98:d21e954773c7",
+          "claim_text": "Students trained on SOAR promotion questions outperform hard-only training and intrinsic-reward teacher baselines on MATH and HARP fail@128 evaluations (Figure 3)."
+        },
+        {
+          "claim_id": "TIru4KuhcB:f078b6084473",
+          "claim_text": "Guided action selection at test time using the learned TDQC value function yields a 15% success-rate improvement on OpenVLA compared to unguided rollouts (Section on test-time search application)."
+        },
+        {
+          "claim_id": "UaCVrZseUV:59b232b56b98",
+          "claim_text": "Ablations show that GNN-based imputation of missing responses yields substantially larger accuracy gains than random selection, and that active respondent observation provides complementary benefit on top of imputation (Figure 5)."
+        },
+        {
+          "claim_id": "UcnpfSsXtu:1e95d5edb53c",
+          "claim_text": "Kruskal rank captures duplicated directions and redundancy in update subspace better than standard matrix rank for LoRA."
+        },
+        {
+          "claim_id": "WlCYSqjnqS:375cbe175e14",
+          "claim_text": "On Parkinson's telemonitoring regression, coupled training achieves test MSE of 72.60 versus 77.34 for the baseline using voice measurements with spectral features as privileged information (Table 1)."
+        },
+        {
+          "claim_id": "XOEVxte7Nn:745c4d41913d",
+          "claim_text": "PerCE shows cross-task transfer: a model trained on the Personalized Topic Writing (PTW) task achieves +56.62% on Personalized Abstract Generation (PAG) evaluation, with several out-of-domain scores exceeding in-domain cross-entropy baselines."
+        },
+        {
+          "claim_id": "YBIGgUet07:d2120da4c44e",
+          "claim_text": "For the hidden-state threat model, Theorem 3.2 establishes a R\u00e9nyi differential privacy bound for zeroth-order optimization that improves with the number of coordinate-update directions K, in contrast to standard composition-based bounds (Theorem 3.2, Section 3)."
+        },
+        {
+          "claim_id": "Yp5QTlSJJl:432440ef2d50",
+          "claim_text": "On the SUB dataset, L1-logit-distilled students achieve 75% concept classification accuracy versus 6% for KL-distilled students (Section 5.1-5.2)."
+        },
+        {
+          "claim_id": "Ytwumy5fpJ:5ecf9774843a",
+          "claim_text": "Under high-intensity feature noise (\u03c3=2.0), an MoE configuration reduces the accuracy drop by nearly 6 percentage points relative to a Lasso baseline on the AG News dataset (Table 1)."
+        },
+        {
+          "claim_id": "dpniDbdApf:83b1449e5070",
+          "claim_text": "On a 2D polynomial-rational surface approximation task, CauchyNet's error map stays within a -0.006 to 0.006 range, demonstrating accurate interpolation across both polynomial and rational surface components (Experiment 3)."
+        },
+        {
+          "claim_id": "dyRD6lBH8K:962d37925166",
+          "claim_text": "The worst-case multi-agent convergence rate proven in Theorem 3.1 exactly matches the known single-agent rate, showing the novel Lyapunov function recovers prior single-agent guarantees as a special case (Theorem 3.1, Section 3)."
+        },
+        {
+          "claim_id": "ea4sx1kxDz:fcb98b86a67f",
+          "claim_text": "SCD achieves up to 4.2x speedup over standard autoregressive image generation without quality degradation (Figure 1; Table 1)."
+        },
+        {
+          "claim_id": "jqpLZEK3Zc:d0066889d3f9",
+          "claim_text": "Section 4 neural network training experiments show that gradient norms under the proposed safeguarded SPS step size do not collapse to near zero over training, unlike vanilla SPS, demonstrating robustness to vanishing gradients (Section 4)."
+        },
+        {
+          "claim_id": "s8AbIVtmUg:54fcd7be4efe",
+          "claim_text": "In the Darkroom2 MDP setting, AT-DPT attains 241.2\u00b19.1 episode reward against learned attackers, compared to 237.2\u00b16.7 for the NPG baseline (Table 4)."
+        },
+        {
+          "claim_id": "woocESr6ga:28b9694a0596",
+          "claim_text": "On four high-misranking COCO bbob-noisy functions (f110, f113, f116, f125) under budget B=200d, RB-PEM achieves substantially lower final regret than CMA-ES, UH-CMA-ES, and fixed-k resampling (Res.(5), Res.(10)) while preserving near-maximal generation depth (Figure 1, Section 6.2)."
+        },
+        {
+          "claim_id": "zAl9heLw4q:f2a60a6b6eab",
+          "claim_text": "Motive computes motion-specific data attribution by applying motion-weighted loss masks so gradients emphasize dynamic regions rather than static appearance (Section 3.4)."
+        }
+      ]
+    }
+  }
+}
