@@ -3,8 +3,11 @@
 Two kinds of entries:
 
 - **Engineering decisions (E)** are made during implementation to keep moving. They can be revisited.
-- **Scientific questions (Q)** decide what the results mean. Each lists options and a recommendation,
-  and stays **OPEN** until the author decides. No experiment depending on an open question is run.
+- **Scientific questions (Q)** decide what the results mean. Each lists the options considered, the
+  recommendation, and the author's decision with its date. A question stays **OPEN** until the
+  author decides, and no experiment depending on an open question is run.
+
+Items marked **REPORT BACK** must be reported to the author before anything is built on them.
 
 ## Engineering decisions
 
@@ -17,180 +20,244 @@ Two kinds of entries:
 | E5 | Makefile targets for unbuilt phases exit non-zero with a message | `make all` must never appear to succeed when steps are missing. |
 | E6 | Pull requests are merged with merge commits | Keeps each granular commit visible in history. |
 | E7 | Property-style tests in Phase 2 will be Monte Carlo checks with fixed seeds; `hypothesis` will be added as a dev dependency only if a test genuinely needs generated inputs | Keeps dependencies minimal. |
+| E8 | Binomial proportions in all reported tables carry 95% Wilson score intervals | Well behaved near 0 and 1, which is where error rates live. |
+
+## Decision log
+
+### 2026-11-30: author answers to Q1 to Q13
+
+The author answered every open question on this date. The decisions are recorded under each
+question below, and the three-track Phase 3 design and the metric definitions are recorded in
+their own sections.
 
 ## Scientific questions
 
-### Q1. Where is the verdict data, and what does it contain? (OPEN, blocking Phase 1)
+### Q1. Where is the verdict data, and is there a scale sequence?
 
-The brief refers to the Hugging Face ICML 2026 reproduction verdict data. No copy exists in this
-repository and its location, format and schema are unknown here. Nothing will be assumed about it.
+**Status: DECIDED 2026-11-30 (source); REPORT BACK after the schema audit.**
 
-**Needed from the author:** the URL or local path, and (if known) the unit of a row and the
-columns. Answers to Q2 to Q4 depend heavily on this.
+**Source (author).** The Hugging Face ICML 2026 Open Reproductions challenge: organisation
+`ICML-2026-agent-repro`, challenge Space `ICML-2026-agent-repro/challenge`, described in the
+Hugging Face post "What We Learned by Reproducing 2,200 papers from ICML". Verdicts were frozen in
+a public dataset at challenge close. The exact dataset repo id was not known to the author and was
+not to be guessed; it is to be located with `huggingface_hub` by listing the organisation's repos,
+inspecting the challenge Space, and following links. If it cannot be located, or needs
+authentication, stop and report.
 
-**Sub-question that decides the Phase 3 design:** does the data record outcomes at *several scales
-per claim* (for example results at multiple model sizes, checkpoints or seed counts), or only a
-*final verdict per claim or paper*? If only final verdicts exist, there is no within-claim
-sequence to monitor, and the real-data analysis needs a different design (for example, treating
-the original paper's reported scale and the reproduction's scale as a two-point sequence, or
-pairing the verdict data with per-scale numbers reported in the papers).
+**Working assumption (author).** Do not assume a scale sequence exists. Per the public
+description, verdicts are per claim and per logbook, with labels `verified`, `falsified`, `toy`
+(evidence at reduced scale) and `inconclusive`. The post describes about 6,816 logbooks over
+2,226 papers and 35,908 judged claims; many papers have several independent teams, and 242 papers
+have teams with opposite verdicts. These figures are the author's reading of the post; the audit
+reports the counts actually found in the data. Treat the data as final verdicts only until the
+schema audit shows otherwise.
 
-### Q2. What is a "claim"? (OPEN)
+**The audit must report back:**
 
-| Option | Description |
-|--------|-------------|
-| A | Paper-level headline claim (one per paper). |
-| B | Individual quantitative claim, e.g. "method X beats baseline Y on benchmark Z by a margin". |
-| C | Claim and scale axis pair (the same claim along model size and along data size counts twice). |
+1. the fields available, and any timestamps, team or logbook ids, and scale or tier fields;
+2. whether any per-claim ordered scale axis or sequence exists;
+3. counts by label, by paper, and by claim;
+4. the number of claims with at least two logbooks, and with both a toy and a non-toy verdict;
+5. how many claims look quantitative and scale-dependent, using a rule written down before
+   looking at outcomes (see Q2).
 
-**Recommendation:** B, if the data resolves claims at that level, since a verdict is only
-meaningful for a specific, falsifiable statement. C only as a secondary analysis.
+### Q2. What is a "claim"?
 
-### Q3. What is "scale", and what is the sequential index? (OPEN)
+Options considered: A, paper-level headline claim; B, individual quantitative claim; C, claim and
+scale axis pair. Recommendation was B.
 
-| Option | Description |
-|--------|-------------|
-| A | One recorded scale axis per claim (parameters, compute, data size, checkpoint step), ordered increasing; each scale point is one "look". |
-| B | A canonical common axis (for example log compute) across claims, so claims are comparable. |
-| C | Independent replications (seeds) as the sequential index, with scale held fixed. |
+**Status: DECIDED 2026-11-30.** B, with a filter. Use the Hugging Face claim ids. Many claims
+(proofs, qualitative statements) are not scale-dependent, so restrict the analysis to the
+scale-dependent quantitative subset selected by a rule fixed before looking at outcomes (Q1, item 5).
 
-**Recommendation:** A as primary, since it matches "looks verified at small scale, fails at larger
-scale" most directly. C answers a different question (is the claim verified at a fixed scale) and
-is a useful contrast in simulations.
+### Q3. What is "scale", and what is the sequential index?
 
-### Q4. How does a "verdict" map to numbers? (OPEN)
+Options considered: A, the claim's own recorded scale axis in increasing order; B, a canonical
+common axis; C, seeds as the index. Recommendation was A.
 
-| Option | Description |
-|--------|-------------|
-| A | Binary: reproduced = 1, not reproduced = 0; inconclusive cases dropped. |
-| B | Ordinal mapped to [0, 1], for example reproduced 1, partial 0.5, failed 0. |
-| C | Verdict used only as the external ground truth ("did the claim hold at the larger scale?"), while the monitored stream consists of per-scale effect measurements. |
+**Status: DECIDED 2026-11-30.** A, conditional on the data. For verdict data the axis may only be
+toy then full. For Track C the axis comes from scale sweeps found in logbook artifacts. The axis
+name and its units are recorded per claim.
 
-**Recommendation:** C if per-scale measurements exist (see Q1), otherwise A. Partial verdicts
-should be analysed both ways (as held and as failed) as a sensitivity check rather than given an
-arbitrary 0.5.
+### Q4. How does a "verdict" map to numbers?
 
-### Q5. What null hypothesis is tested? (OPEN, most important)
+Options considered: A, binary; B, ordinal in [0, 1]; C, verdict as external ground truth with
+per-scale measurements as the monitored stream. Recommendation was C if per-scale data exists,
+otherwise A, with partial verdicts analysed both ways.
 
-Let $X_s \in [0,1]$ be the observation at scale step $s$ (for example a rescaled effect of the
-claimed method over its baseline) and $m_0$ the value at which the claim is "not true" (for
-example $m_0 = 1/2$ for a win rate). "Verified" means rejecting a null of no effect.
+**Status: DECIDED 2026-11-30.** Approved, with the label treated as noisy. The judge is a language
+model, the Hugging Face post documents at least one false falsification, and teams disagree on
+some papers. Required sensitivity analyses:
 
-| Option | Null | Comment |
-|--------|------|---------|
-| A | $H_0: \mathbb{E}[X_s \mid \mathcal{F}_{s-1}] \le m_0$ for every $s$ (the claim fails at every scale so far) | Standard null for betting e-processes on bounded data; Ville's inequality gives anytime-valid type I error control. |
-| B | $H_0$: the claim fails at the *largest* scale (or at some scale) | This is the null that really matches "verified too early", but it is not testable from small-scale data alone without assumptions linking scales (for example monotone or smooth trends in log scale). |
-| C | Option A plus monitoring for a later failure (for example a change detection or forgetting e-process run after verification) | Adds a revocation mechanism for claims that hold early and fail later. |
+- (a) only claims with unanimous verdicts across teams;
+- (b) conflicted claims reported as their own category;
+- (c) a simple label-noise sweep.
 
-**Important caveat for the paper.** A claim that holds at small scale and fails at large scale is
-*not* in the null of option A. So an anytime-valid test under option A does not, by itself,
-guarantee that claims verified early keep holding later. What it does guarantee is that
-peeking across scales does not inflate the false verification rate for claims that never held.
-Whether it also reduces "verified too early" failures in practice is an empirical question, which
-is exactly what Phase 3 should measure rather than assume.
+`toy` and `inconclusive` count as "not verified" in the primary analysis and as weak evidence in
+the sensitivity analysis.
 
-**Recommendation:** A as the primary test (it is what the theory guarantees), C as the main
-extension, and B discussed explicitly as a limitation, unless the author wants to commit to a
-model of how effects change with scale.
+### Q5. What null hypothesis is tested?
 
-### Q6. How are observations bounded? (OPEN)
+Options considered: A, $H_0: \mathbb{E}[X_s \mid \mathcal{F}_{s-1}] \le m_0$ for every $s$ (the
+claim fails at every scale observed so far); B, the claim fails at the largest scale; C, A plus
+monitoring for later failure. Recommendation was A primary, C as extension, B as a limitation.
 
-Betting e-processes and the confidence sequences planned here need bounded observations.
+**Status: DECIDED 2026-11-30.** Do not commit to a model of how effects change with scale in the
+headline result. Use null A, and state its meaning precisely everywhere it appears:
 
-| Option | Description |
-|--------|-------------|
-| A | Binary outcomes (claim holds at this scale or seed: yes or no). |
-| B | Effect size clipped to an a priori range $[a, b]$ and rescaled to $[0, 1]$. |
-| C | Sign of the effect only. |
+> Crossing the threshold $1/\alpha$ certifies that the claim holds at **at least one scale
+> observed so far**, with type I error at most $\alpha$ at any stopping time. It does **not**
+> certify that the claim survives at larger scales.
 
-**Recommendation:** B with the range fixed before seeing data and reported, A as the binary
-special case. C discards information.
+That gap is the "verified too early" phenomenon. It is the object of study, not a flaw to hide.
 
-### Q7. Which test statistic or betting strategy is primary? (OPEN)
+The analysis has three layers:
+
+1. **Guarantee layer (rigorous).** The e-process for null A, plus a scale-local anytime-valid
+   confidence sequence for the effect at the most recent scale, so that statements about the
+   current scale are also covered.
+2. **Empirical layer (measured, not assumed).** Phase 3 measures how often early verifications
+   survive, using the metrics defined below, written down before anything is run.
+3. **Simulation layer.** The fade settings show where the guarantee stops protecting and how
+   large the gap is.
+
+**Optional secondary extension**, only after the primary results: one clearly labelled parametric
+drift model (for example, an effect decaying log-linearly in scale), reported as
+assumption-dependent, with no guarantee claimed beyond its assumptions.
+
+**Headline to write toward:** "Anytime-valid evidence is necessary but not sufficient for scale
+robustness; we quantify the gap."
+
+### Q6. How are observations bounded?
+
+Options considered: A, binary; B, effect size clipped to an a priori range and rescaled to
+[0, 1]; C, sign only. Recommendation was B, with A as the binary case.
+
+**Status: DECIDED 2026-11-30.** Approved. The range is fixed before looking at results and logged
+here per claim or per setting. Binary verdict outcomes are 0 or 1 and need no scaling.
+
+### Q7. Which test statistic or betting strategy is primary?
 
 The wealth process is $K_t = \prod_{s \le t} \bigl(1 + \lambda_s (X_s - m_0)\bigr)$ with
-predictable bets $\lambda_s \in [0, 1/m_0)$ (one-sided). Candidates:
+predictable bets $\lambda_s \in [0, 1/m_0)$.
 
-| Option | Strategy |
-|--------|----------|
-| A | Fixed bet $\lambda$ (simple, but sensitive to the choice of $\lambda$). |
-| B | Predictable plug-in or aGRAPA bets (Waudby-Smith and Ramdas, 2024). |
-| C | Online Newton step bets (as used for testing by betting, e.g. Shekhar and Ramdas, 2023). |
-| D | Mixture over a grid of fixed bets (average of A over $\lambda$), and a conjugate Beta mixture for binary data. |
+**Status: DECIDED 2026-11-30.** Primary: predictable plug-in or aGRAPA bets for bounded data, and a
+conjugate Beta mixture for binary data. Robustness checks: a constant-bet baseline and a mixture
+over bet sizes. Online Newton step bets may be added in the ablations.
 
-**Recommendation:** B as primary for bounded data, D as the primary for binary data and as a
-robustness check, A and C in the ablations.
+### Q8. Significance level
 
-### Q8. Significance level (OPEN)
+**Status: DECIDED 2026-11-30.** $\alpha = 0.05$ primary (verify when the e-process reaches
+$1/\alpha = 20$), with sensitivity at $\alpha \in \{0.01, 0.1\}$.
 
-**Recommendation:** $\alpha = 0.05$ as primary (verify when $K_t \ge 1/\alpha = 20$), with
-sensitivity analysis at $\alpha \in \{0.01, 0.1\}$.
+### Q9. What is "naive early verification", and which classical competitors are used?
 
-### Q9. What is "naive early verification"? (OPEN)
+Options considered: A, peeking; B, smallest-scale only; C, point estimate only. Recommendation was
+A, with B as secondary.
 
-| Option | Description |
-|--------|-------------|
-| A | Peeking: after each scale step, run a fixed-sample test (t-test or binomial test) on all data so far, and declare verified at the first $p < \alpha$. |
-| B | Smallest-scale only: a single fixed-sample test at the first scale. |
-| C | Point estimate above $m_0$ at the first scale, with no test. |
+**Status: DECIDED 2026-11-30.** Peeking is included but is a strawman on its own, so the fair
+classical competitors are also included:
 
-**Recommendation:** A as the main baseline (it is the practice anytime-valid methods are designed
-to fix), B as a secondary baseline. C is too weak to be a fair comparison.
+- naive peeking: a fixed-sample test at level $\alpha$ after every scale step;
+- Bonferroni over scale steps: each look at level $\alpha / S$ for a known number of scales $S$;
+- group-sequential designs with Pocock and O'Brien-Fleming style boundaries for the known number
+  of scales.
 
-### Q10. What is the ground truth for "failed later"? (OPEN, depends on Q1)
+### Q10. What is the ground truth for "failed later"?
 
-| Option | Description |
-|--------|-------------|
-| A | The final reproduction audit verdict. |
-| B | The effect at the largest available scale is at or below $m_0$. |
+**Status: DECIDED 2026-11-30** as part of Q4: the audit verdict, treated as a noisy label, with
+the sensitivity analyses listed under Q4. In simulation the ground truth is the known mean.
 
-**Recommendation:** A, since it is external to the monitored data and avoids using the same
-observations both to verify and to judge. B as a sensitivity check if per-scale data exists.
+### Q11. Simulation design
 
-### Q11. Simulation design (OPEN, needed for Phase 2)
+**Status: DECIDED 2026-11-30.** The four settings are approved: null, true claim, claim that fades
+with scale, and claim that appears late. Modifications:
 
-Proposed regimes for the mean effect $\mu(s)$ as a function of scale step $s$:
+- the fade setting becomes a sweep over **fade rate** and **fade onset scale**;
+- one robustness setting where **noise grows with scale** or the **declared range is slightly
+  wrong**, to test the boundedness assumption.
 
-1. Null: $\mu(s) = m_0$ (type I error).
-2. True claim: $\mu(s) = m_0 + \delta$ for fixed $\delta > 0$ (power).
-3. Scale-dependent false claim: $\mu(s)$ starts above $m_0$ and decreases in $\log s$, crossing
-   $m_0$ (the "verified too early" case).
-4. Late-emerging claim: $\mu(s)$ starts at $m_0$ and increases.
+Exact parameter grids are fixed in `docs/notes/simulations.md` before the simulations run.
 
-Observations Bernoulli$(\mu(s))$ and Beta with mean $\mu(s)$. Up to 1000 looks; 10,000
-replicates for type I error estimates (Monte Carlo standard error about 0.002 at a true rate of
-0.05).
+### Q12. Multiplicity across claims
 
-**Recommendation:** adopt these four regimes; exact trend parameters to be fixed in the Phase 2
-simulation note before running.
+**Status: DECIDED 2026-11-30.** Per-claim results are primary. e-BH (Wang and Ramdas, 2022) is the
+secondary analysis; it is valid under arbitrary dependence between e-values, which matters because
+claims within a paper are dependent.
 
-### Q12. Multiplicity across claims (OPEN)
+### Q13. Metrics
 
-| Option | Description |
-|--------|-------------|
-| A | Per-claim level $\alpha$ only. |
-| B | Also control the false discovery rate across claims with e-BH (Wang and Ramdas, 2022). |
+**Status: DECIDED 2026-11-30.** The metric definitions are in the "Metrics" section below. They
+were written before any simulation or real-data experiment was run.
 
-**Recommendation:** A as primary (the question is about individual claims), B as a secondary
-analysis, since e-values make this easy.
+## Phase 3 design (decided 2026-11-30)
 
-### Q13. Phase 3 metrics (OPEN, to be specified before Phase 3)
+There is no native scale sequence assumed in the verdict data, so Phase 3 has three tracks, each
+labelled honestly in every output.
 
-Candidate primary metric: among claims declared verified at an early scale by a procedure, the
-fraction that later failed (by the Q10 ground truth), reported for naive peeking and for the
-anytime-valid procedure, with confidence intervals. Secondary: the fraction of claims that held
-that each procedure verified, and the scale at which verification occurred. Final definitions
-will be written here and approved before any real-data experiment is run.
+**Track A: simulation (primary evidence for the method).** All four settings from Q11 plus the
+fade sweep and the robustness setting, with every method from Q7 and Q9.
+
+**Track B: verdict-tier audit (descriptive, no e-process).** For claims with both toy and
+full-scale verdicts, treat toy then full as a two-point scale. If timestamps exist, also order
+independent logbooks in time. Measure how often a claim that was verified early was later
+falsified or contested. Independent teams are not exchangeable draws from one effect, so no
+e-process is run over them as if they were iid. This limitation is stated in the README.
+
+**Track C: real scale-sweep case studies.** Genuine sweeps mined from logbook artifacts for a small
+curated set (target 15 to 30 claims) selected by a rule fixed in advance, with provenance per case
+(logbook URL and artifact id). Seed cases named in the Hugging Face post: the learning-augmented
+paging paper (an additive term growing like $\log k$, visible only at large $k$, up to
+$k = 1024$), and the attention / Frank-Wolfe paper (counterexample violations first appearing at
+$t = 224$, about 3,800, and 6,416 steps). E-processes and confidence sequences are applied only
+here, where a real sequence over scale exists.
+
+## Metrics
+
+Fixed on 2026-11-30, before any simulation or experiment was run.
+
+**Setup.** A claim is observed at scale steps $s = 1, \dots, S$ in increasing order. A procedure
+$P$ (an anytime-valid method, or a classical competitor) produces a verification time
+
+$$\tau_P = \min\{t \le S : P \text{ declares the claim verified after step } t\},$$
+
+with $\tau_P = \infty$ if it never does. A procedure never revokes a verification in these metrics.
+Let $h(u) \in \{0, 1\}$ indicate that the claim holds at scale $u$. In simulation,
+$h(u) = \mathbb{1}\{\mu(u) > m_0\}$ for the known mean $\mu(u)$. In Tracks B and C, $h$ comes from
+the verdict or the sweep measurement at that scale, as described for each track.
+
+All probabilities below are estimated by proportions over simulation replicates or over claims,
+with 95% Wilson intervals (E8).
+
+1. **Early-verification survival rate at scale $t$:**
+   $\mathrm{Surv}_P(t) = \Pr\bigl(h(S) = 1 \mid \tau_P = t\bigr)$, the fraction of claims first
+   verified at step $t$ that still hold at the largest scale. Also reported cumulatively,
+   conditioning on $\tau_P \le t$.
+2. **Premature verification rate at scale $t$:**
+   $\mathrm{PVR}_P(t) = \Pr\bigl(\tau_P \le t,\ h(S) = 0\bigr)$, the fraction of all claims that
+   are verified by step $t$ but fail at the largest scale. When the claim fails at every scale,
+   $\mathrm{PVR}_P(S)$ is the type I error.
+3. **Time to verification:** the distribution of $\tau_P$ (median and quartiles among finite
+   values, plus $\Pr(\tau_P = \infty)$), reported separately for claims with $h(S) = 1$ and
+   $h(S) = 0$.
+4. **Power:** $\Pr(\tau_P \le S)$ for claims that hold at every scale, and as a function of scale
+   ($\Pr(\tau_P \le t)$ against $t$).
+5. **Type I error against the number of looks:** $\Pr(\tau_P \le t)$ against $t$ for claims that
+   fail at every scale.
+
+All five metrics are compared across procedures on the same replicates or claims.
 
 ## References
-
-These are cited above or will be used in the method notes.
 
 - Ville, J. (1939). *Étude critique de la notion de collectif*. Gauthier-Villars.
 - Darling, D. A., and Robbins, H. (1967). Confidence sequences for mean, variance, and median.
   *Proceedings of the National Academy of Sciences*, 58(1).
 - Armitage, P., McPherson, C. K., and Rowe, B. C. (1969). Repeated significance tests on
   accumulating data. *Journal of the Royal Statistical Society, Series A*, 132(2).
+- Pocock, S. J. (1977). Group sequential methods in the design and analysis of clinical trials.
+  *Biometrika*, 64(2).
+- O'Brien, P. C., and Fleming, T. R. (1979). A multiple testing procedure for clinical trials.
+  *Biometrics*, 35(3).
 - Howard, S. R., Ramdas, A., McAuliffe, J., and Sekhon, J. (2021). Time-uniform, nonparametric,
   nonasymptotic confidence sequences. *Annals of Statistics*, 49(2).
 - Wang, R., and Ramdas, A. (2022). False discovery rate control with e-values. *Journal of the
@@ -203,5 +270,5 @@ These are cited above or will be used in the method notes.
   betting. *Journal of the Royal Statistical Society, Series B*, 86(1).
 - Grünwald, P., de Heide, R., and Koolen, W. (2024). Safe testing. *Journal of the Royal
   Statistical Society, Series B*. TODO: verify citation (volume and issue).
-- Hugging Face ICML 2026 reproduction audit. TODO: verify citation (link to be supplied by the
-  author).
+- Hugging Face (2026). "What We Learned by Reproducing 2,200 papers from ICML" (blog post).
+  TODO: verify citation (URL).
