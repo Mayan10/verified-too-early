@@ -92,4 +92,4 @@ Papers where one logbook verified some claim and a different logbook falsified s
 | Pattern `size_token` matches | 1308 |
 | Pattern `asymptotic` matches | 1074 |
 
-Precision and recall of the filter have not been measured. A seeded sample of selected and rejected claim texts is in `results/data_audit.json` under `preregistered_filter.hand_check_sample`.
+Precision and recall of the filter have not been measured. The ids of a seeded sample of selected and rejected claims are in `results/data_audit.json` under `preregistered_filter.hand_check_sample`; `make audit` writes their texts to `data/cache/filter_hand_check.md` (not committed).
