@@ -8,7 +8,7 @@ authors:
     alias: Mayan10
 repository-code: "https://github.com/Mayan10/verified-too-early"
 license: MIT
-version: 0.1.0
+version: 0.2.0
 keywords:
   - machine learning
   - reproducibility
