@@ -28,7 +28,7 @@ format:  ## Apply ruff fixes and formatting
 	$(RUN) ruff format .
 
 simulate:  ## Run the synthetic simulations into results/sim/
-	@echo "make simulate: not implemented yet (Phase 2, core library)" >&2; exit 1
+	$(RUN) python scripts/simulate.py
 
 experiments:  ## Run the real-data experiments into results/real/
 	@echo "make experiments: not implemented yet (Phase 3, real-data experiments)" >&2; exit 1

@@ -1,0 +1,7 @@
+{
+  "seconds": 114.8,
+  "python": "3.12.11",
+  "machine": "arm64",
+  "system": "Darwin",
+  "note": "wall-clock time of the last run; the only file in results/sim that varies"
+}

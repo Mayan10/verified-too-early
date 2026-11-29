@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/data_audit.py",
-  "package_version": "0.2.0",
+  "package_version": "0.3.0",
   "sources": [
     {
       "repo_id": "ICML-2026-agent-repro/verdicts",
