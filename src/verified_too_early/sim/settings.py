@@ -20,7 +20,7 @@ DELTA = 0.1
 MEAN_CLIP = (0.05, 0.95)
 
 SETTING_CODES = {
-    "null": 0,
+    "no_effect": 0,
     "true": 1,
     "fade": 2,
     "late": 3,
@@ -48,7 +48,7 @@ class Cell:
         """True mean ``mu(k)`` at each step (for misdeclared_range, of the raw data)."""
         k = self.steps.astype(np.float64)
         p = self.params
-        if self.setting in ("null", "misdeclared_range"):
+        if self.setting in ("no_effect", "misdeclared_range"):
             mu = np.full(k.shape, M0)
         elif self.setting == "true":
             mu = np.full(k.shape, M0 + p["delta"])
@@ -111,7 +111,7 @@ def generate(cell: Cell, family: Family, rng: np.random.Generator) -> FloatArray
 
 def all_cells() -> list[Cell]:
     """Every cell in the design, in a fixed order."""
-    cells = [Cell("null", 0, 10_000)]
+    cells = [Cell("no_effect", 0, 10_000)]
     cells += [Cell("true", i, 10_000, {"delta": d}) for i, d in enumerate([0.05, 0.1])]
     grid = [(r, o) for r in (0.005, 0.01, 0.02, 0.05, 0.1) for o in (1, 3, 5, 10)]
     cells += [

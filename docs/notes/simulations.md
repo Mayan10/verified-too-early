@@ -14,7 +14,7 @@ grid below must be logged in DECISIONS.md.
 - **Families:** binary, $X \sim \mathrm{Bernoulli}(\mu(k))$; bounded,
   $X \sim \mathrm{Beta}\bigl(\kappa\mu(k), \kappa(1-\mu(k))\bigr)$ with $\kappa = 4$.
 - **Truth:** the claim holds at step $k$ iff $\mu(k) > m_0$, written $h(k) = 1$.
-- **Levels:** $\alpha = 0.05$ primary; $\alpha \in \{0.01, 0.1\}$ for the null, true-claim
+- **Levels:** $\alpha = 0.05$ primary; $\alpha \in \{0.01, 0.1\}$ for the no-effect, true-claim
   ($\delta = 0.1$), and reference fade ($r = 0.02$, $k_{\mathrm{on}} = 5$) settings.
 - **Seeds:** data for a setting, cell, and family come from
   `make_rng(200, setting, cell, family)`; the same data are used for every method and every
@@ -22,9 +22,13 @@ grid below must be logged in DECISIONS.md.
 
 ## Settings
 
+The null setting is labelled `no_effect` in code and outputs, because CSV readers such as
+`pandas.read_csv` turn the string `null` into a missing value (renamed on 2026-11-30 before any
+result was used; nothing else changed).
+
 | Setting | $\mu(k)$ | Grid | Replicates |
 |---------|----------|------|-----------|
-| null | $1/2$ | none | 10,000 |
+| no_effect | $1/2$ | none | 10,000 |
 | true | $1/2 + \delta$ | $\delta \in \{0.05, 0.1\}$ | 10,000 |
 | fade | $1/2 + \delta - r \max(0, k - k_{\mathrm{on}})$, $\delta = 0.1$ | $r \in \{0.005, 0.01, 0.02, 0.05, 0.1\}$, $k_{\mathrm{on}} \in \{1, 3, 5, 10\}$ | 2,000 per cell |
 | late | $1/2$ for $k < k_{\mathrm{on}}$, then $1/2 + \delta$, $\delta = 0.1$ | $k_{\mathrm{on}} \in \{5, 10, 15\}$ | 2,000 per cell |
@@ -66,7 +70,7 @@ verification times $\tau$ of each method:
 2. premature verification rate $\mathrm{PVR}_P(t) = \Pr(\tau \le t,\ h(S) = 0)$;
 3. time to verification: median and quartiles of finite $\tau$, and $\Pr(\tau = \infty)$;
 4. power $\Pr(\tau \le t)$ when $h(k) = 1$ for every $k$;
-5. type I error $\Pr(\tau \le t)$ against $t$ in the null setting.
+5. type I error $\Pr(\tau \le t)$ against $t$ in the no-effect setting.
 
 Within one simulation cell every replicate has the same truth, so $\mathrm{Surv}_P(t)$ is 0 or 1
 there. Survival is therefore computed on a declared **claim population**: the 20 fade cells plus
@@ -87,5 +91,5 @@ All proportions carry 95% Wilson intervals.
 | `curves.csv` | $\Pr(\tau \le k)$ for $k = 1..20$ per setting, cell, family, $\alpha$, method |
 | `metrics.csv` | one row per setting, cell, family, $\alpha$, method: rate of ever verifying, PVR, stale rate, time to verification |
 | `survival.csv` | $\mathrm{Surv}_P(t)$ (exact and cumulative) and $\mathrm{PVR}_P(t)$ on the claim population |
-| `trajectories.csv` | log wealth paths of a few replicates (true, fade, null settings) for figures |
+| `trajectories.csv` | log wealth paths of a few replicates (true, fade, no-effect settings) for figures |
 | `cs_example.csv` | one fade path: scale-local and pooled betting CS, and the pooled fixed-sample $t$ interval, at the end of each step |

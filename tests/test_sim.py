@@ -12,7 +12,7 @@ def test_design_has_expected_cells() -> None:
     for c in cells:
         counts[c.setting] = counts.get(c.setting, 0) + 1
     assert counts == {
-        "null": 1,
+        "no_effect": 1,
         "true": 2,
         "fade": 20,
         "late": 3,

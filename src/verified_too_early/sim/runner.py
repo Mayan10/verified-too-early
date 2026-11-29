@@ -36,7 +36,7 @@ def is_reference(cell: Cell) -> bool:
     """Cells that are also run at the sensitivity levels of alpha."""
     p = cell.params
     return (
-        cell.setting == "null"
+        cell.setting == "no_effect"
         or (cell.setting == "true" and p["delta"] == 0.1)
         or (cell.setting == "fade" and p["rate"] == 0.02 and p["onset"] == 5)
     )
