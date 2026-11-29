@@ -4,13 +4,16 @@
 UV ?= uv
 RUN := $(UV) run
 
-.PHONY: setup data test lint format simulate experiments figures readme all
+.PHONY: setup data audit test lint format simulate experiments figures readme all
 
 setup:  ## Create the virtual environment from uv.lock
 	$(UV) sync --locked
 
 data:  ## Fetch the pinned reproduction verdict data into data/raw/
 	$(RUN) python scripts/download_data.py
+
+audit:  ## Audit the verdict data into results/data_audit.json
+	$(RUN) python scripts/data_audit.py
 
 test:  ## Run the unit tests
 	$(RUN) pytest
@@ -36,4 +39,4 @@ figures:  ## Build every figure in docs/figures/ from saved results
 readme:  ## Regenerate README.md from saved results
 	@echo "make readme: not implemented yet (Phase 4, README)" >&2; exit 1
 
-all: setup lint test data simulate experiments figures readme
+all: setup lint test data audit simulate experiments figures readme
