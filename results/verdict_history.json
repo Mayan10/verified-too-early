@@ -1,0 +1,53 @@
+{
+  "generated_by": "scripts/verdict_history.py",
+  "repo_id": "ICML-2026-agent-repro/verdicts",
+  "up_to_revision": "f0c5a8b369d6d618ecc9fa060aa2e2f27f9e2602",
+  "n_commits": 2434,
+  "first_commit": {
+    "id": "9f5e6af7eaf77390ef1299b72dd6d718573db8f8",
+    "at": "2026-07-08T07:16:16+00:00"
+  },
+  "last_commit": {
+    "id": "f0c5a8b369d6d618ecc9fa060aa2e2f27f9e2602",
+    "at": "2026-08-03T19:50:15+00:00"
+  },
+  "commits_per_day": {
+    "2026-07-08": 5,
+    "2026-07-10": 12,
+    "2026-07-11": 16,
+    "2026-07-12": 1,
+    "2026-07-13": 3,
+    "2026-07-14": 1,
+    "2026-07-15": 71,
+    "2026-07-16": 128,
+    "2026-07-17": 115,
+    "2026-07-18": 100,
+    "2026-07-19": 163,
+    "2026-07-20": 56,
+    "2026-07-21": 7,
+    "2026-07-22": 55,
+    "2026-07-23": 118,
+    "2026-07-24": 133,
+    "2026-07-25": 165,
+    "2026-07-26": 152,
+    "2026-07-27": 111,
+    "2026-07-28": 140,
+    "2026-07-29": 150,
+    "2026-07-30": 104,
+    "2026-07-31": 142,
+    "2026-08-01": 167,
+    "2026-08-02": 160,
+    "2026-08-03": 159
+  },
+  "commit_titles": {
+    "Update logbook verdicts": 2418,
+    "Rejudge migration: remove 100 legacy-claims verdicts (anchored-claims switch)": 9,
+    "initial commit": 1,
+    "Init verdicts dataset": 1,
+    "Remove stale legacy-claims verdict for Pauloimpar/r3h23Jv26a to trigger rejudge (discussion #23)": 1,
+    "Rejudge migration: remove 68 legacy-claims verdicts (anchored-claims switch)": 1,
+    "Rejudge migration: re-delete 95 resurrected legacy verdicts": 1,
+    "Wrap-up: requeue 269 logbooks (wrap-up verification round 1)": 1,
+    "Final frozen verdicts snapshot at challenge close (2026-08-03)": 1
+  }
+}
