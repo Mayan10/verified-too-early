@@ -7,6 +7,7 @@ from typing import Any, Literal
 
 import numpy as np
 from numpy.typing import NDArray
+from scipy import integrate, stats
 
 FloatArray = NDArray[np.float64]
 Family = Literal["binary", "bounded"]
@@ -79,6 +80,20 @@ class Cell:
         return f"{self.setting}({inner})"
 
 
+def misdeclared_beta_mean(eps: float) -> float:
+    """Mean of the Beta variable B such that ``-eps + (1 + eps) B`` has mean ``M0``."""
+    return (M0 + eps) / (1 + eps)
+
+
+def clipped_mean(eps: float) -> float:
+    """Exact mean of ``clip(-eps + (1 + eps) B, 0, 1)`` in the misdeclared_range setting."""
+    mb = misdeclared_beta_mean(eps)
+    dist = stats.beta(KAPPA * mb, KAPPA * (1 - mb))
+    cut = eps / (1 + eps)  # B below this maps below 0 and is clipped to 0
+    tail = integrate.quad(lambda b: (eps - (1 + eps) * b) * dist.pdf(b), 0, cut)[0]
+    return M0 + float(tail)
+
+
 def generate(cell: Cell, family: Family, rng: np.random.Generator) -> FloatArray:
     """Observations of shape ``(reps, N_STEPS * N_PER_STEP)`` in ``[0, 1]``."""
     size = (cell.reps, N_STEPS * N_PER_STEP)
@@ -87,7 +102,7 @@ def generate(cell: Cell, family: Family, rng: np.random.Generator) -> FloatArray
         return (rng.uniform(size=size) < mu).astype(np.float64)
     if cell.setting == "misdeclared_range":
         eps = float(cell.params["eps"])
-        mb = (M0 + eps) / (1 + eps)
+        mb = misdeclared_beta_mean(eps)
         raw = -eps + (1 + eps) * rng.beta(KAPPA * mb, KAPPA * (1 - mb), size=size)
         return np.asarray(np.clip(raw, 0.0, 1.0), dtype=np.float64)
     kappa = np.repeat(cell.kappa(), N_PER_STEP)
