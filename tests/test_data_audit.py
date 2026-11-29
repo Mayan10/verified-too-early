@@ -58,3 +58,12 @@ def test_filter_report_on_fixture() -> None:
 
 def test_filter_sample_is_deterministic() -> None:
     assert _audit()["preregistered_filter"] == _audit()["preregistered_filter"]
+
+
+def test_render_markdown_contains_key_counts() -> None:
+    from verified_too_early.data.audit import render_markdown
+
+    md = render_markdown(_audit())
+    assert md.startswith("# Data audit summary")
+    assert "| Logbooks | 3 |" in md
+    assert "| Distinct claims | 4 |" in md
