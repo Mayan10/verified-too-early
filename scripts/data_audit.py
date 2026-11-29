@@ -9,13 +9,14 @@ import json
 import sys
 
 from verified_too_early import __version__
-from verified_too_early.config import RESULTS_DIR, ROOT
+from verified_too_early.config import DATA_DIR, RESULTS_DIR, ROOT
 from verified_too_early.data import load, sources
-from verified_too_early.data.audit import build_audit, render_markdown
+from verified_too_early.data.audit import build_audit, render_hand_check, render_markdown
 from verified_too_early.data.validate import assert_valid, validate_raw
 
 OUTPUT = RESULTS_DIR / "data_audit.json"
 SUMMARY = ROOT / "docs" / "notes" / "data_audit_summary.md"
+HAND_CHECK = DATA_DIR / "cache" / "filter_hand_check.md"
 
 
 def main() -> int:
@@ -43,8 +44,11 @@ def main() -> int:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(audit, indent=2, sort_keys=False) + "\n", encoding="utf-8")
     SUMMARY.write_text(render_markdown(audit), encoding="utf-8")
+    HAND_CHECK.parent.mkdir(parents=True, exist_ok=True)
+    HAND_CHECK.write_text(render_hand_check(audit, claims), encoding="utf-8")
     print(f"wrote {OUTPUT}")
     print(f"wrote {SUMMARY}")
+    print(f"wrote {HAND_CHECK} (not committed)")
     return 0
 
 

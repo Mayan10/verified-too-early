@@ -126,12 +126,12 @@ def paper_conflict_report(claims: pd.DataFrame) -> dict[str, int]:
     }
 
 
-def _text_sample(texts: pd.Series, n: int, key: int) -> list[dict[str, str]]:
-    """Seeded sample of claim texts (no verdicts) for checking the filter by hand."""
+def _id_sample(ids: pd.Index, n: int, key: int) -> list[str]:
+    """Seeded sample of claim ids for checking the filter by hand."""
     rng = make_rng(FILTER_SAMPLE_KEY, key)
-    ids = sorted(texts.index)
-    picked = rng.choice(len(ids), size=min(n, len(ids)), replace=False)
-    return [{"claim_id": ids[i], "claim_text": str(texts[ids[i]])} for i in sorted(picked)]
+    ordered = sorted(map(str, ids))
+    picked = rng.choice(len(ordered), size=min(n, len(ordered)), replace=False)
+    return [ordered[i] for i in sorted(picked)]
 
 
 def filter_report(
@@ -163,10 +163,11 @@ def filter_report(
         },
         "selected_overlap": sel_overlap,
         "hand_check_sample": {
-            "note": "claim texts only, drawn with a fixed seed, for checking the filter's "
-            "precision and recall by hand; no outcomes included",
-            "selected": _text_sample(texts[both], sample_size, key=0),
-            "not_selected": _text_sample(texts[~both], sample_size, key=1),
+            "note": "claim ids drawn with a fixed seed for checking the filter's precision and "
+            "recall by hand; make audit writes their texts (no outcomes) to "
+            "data/cache/filter_hand_check.md, which is not committed",
+            "selected": _id_sample(groups.index[both], sample_size, key=0),
+            "not_selected": _id_sample(groups.index[~both], sample_size, key=1),
         },
     }
 
@@ -356,9 +357,28 @@ def render_markdown(audit: Mapping[str, Any]) -> str:
         row("Papers with a selected claim", f["n_papers_with_selected_claims"]),
         *(row(f"Pattern `{k}` matches", v) for k, v in f["scale_pattern_counts"].items()),
         "",
-        "Precision and recall of the filter have not been measured. A seeded sample of selected "
-        "and rejected claim texts is in `results/data_audit.json` under "
-        "`preregistered_filter.hand_check_sample`.",
+        "Precision and recall of the filter have not been measured. The ids of a seeded sample "
+        "of selected and rejected claims are in `results/data_audit.json` under "
+        "`preregistered_filter.hand_check_sample`; `make audit` writes their texts to "
+        "`data/cache/filter_hand_check.md` (not committed).",
         "",
     ]
+    return "\n".join(lines)
+
+
+def render_hand_check(audit: Mapping[str, Any], claims: pd.DataFrame) -> str:
+    """Claim texts for the hand-check sample, without verdicts or evidence."""
+    text_by_id = claims.drop_duplicates("claim_id").set_index("claim_id")["claim_text"]
+    sample = audit["preregistered_filter"]["hand_check_sample"]
+    lines = [
+        "# Filter hand-check sample",
+        "",
+        "Claim texts only. Mark each as scale-dependent "
+        "(yes or no) without looking up its verdict.",
+        "",
+    ]
+    for group in ("selected", "not_selected"):
+        lines += [f"## {group}", ""]
+        lines += [f"- [ ] `{cid}`: {text_by_id[cid]}" for cid in sample[group]]
+        lines.append("")
     return "\n".join(lines)
