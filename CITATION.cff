@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Verified Too Early: anytime-valid testing of scale-dependent ML claims"
+type: software
+authors:
+  - family-names: Sharma
+    given-names: Mayan
+    alias: Mayan10
+repository-code: "https://github.com/Mayan10/verified-too-early"
+license: MIT
+version: 0.1.0
+keywords:
+  - machine learning
+  - reproducibility
+  - sequential testing
+  - e-values
+  - confidence sequences
+# TODO: add a `doi:` field once the archived release has a DOI.
