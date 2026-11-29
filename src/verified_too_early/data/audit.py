@@ -72,7 +72,7 @@ def _claim_groups(claims: pd.DataFrame) -> pd.DataFrame:
             "n_logbooks": grouped["logbook_id"].nunique(),
             "n_owners": grouped["owner"].nunique(),
             "n_judged_at": grouped["judged_at"].nunique(),
-            "verdicts": grouped["verdict"].agg(lambda v: frozenset(map(str, v))),
+            "verdicts": grouped["verdict"].apply(lambda v: frozenset(map(str, v))),
             "claim_text": grouped["claim_text"].first(),
         }
     )
