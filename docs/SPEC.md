@@ -27,8 +27,10 @@ ICML 2027. The repository must be reproducible and paper-ready.
 
 - **Hardware.** Everything must run on CPU or Apple Silicon (MacBook Air M2) in reasonable time.
   No GPU assumptions.
-- **Data.** The Hugging Face ICML 2026 reproduction verdict data. Its location and format are an
-  open question (see DECISIONS.md, Q1). Raw data is downloaded by a script and never committed.
+- **Data.** The Hugging Face ICML 2026 reproduction verdict data: the frozen
+  `ICML-2026-agent-repro/verdicts` dataset and the claim lists in the
+  `ICML-2026-agent-repro/challenge` Space, at pinned revisions (see
+  [notes/data.md](notes/data.md)). Raw data is downloaded by `make data` and never committed.
 
 ## Deliverables by phase
 
