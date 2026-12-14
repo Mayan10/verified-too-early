@@ -43,5 +43,5 @@ CLI, paper draft, talk materials, and explanatory docs are in place. The public 
 static artifact inventory are complete, but no source-level case eligibility count is asserted.
 `make lint test` passes; quick isolated replication reports zero changed, added, or missing result
 files. The full pipeline remains gated on author hand labels and Track C case validation. No
-commit has been made yet; the repository's required hook and author identity were verified on the
-existing `docs/readme-generator` branch before the completed units are committed.
+push has been made. The required commit hook and author identity were verified on the existing
+`docs/readme-generator` branch; the audit and dashboard units have been committed after checks.

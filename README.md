@@ -216,7 +216,7 @@ The wide intervals delay revocation: the procedure leaves many verified fading c
 
 ### Real data
 
-The preregistered text filter selected 2,723 of 10,925 distinct claims. Of the selected claims, 1,628 had unanimous labels across logbooks and 1,095 had conflicting labels. The unanimous-only sensitivity counts each label separately below; the conflicted category is a distinct descriptive group, not a sequential trajectory. 865 had both a `toy` and a non-toy judgement across logbooks; `toy` carries no direction, so these are label co-occurrences, not early verifications. In 254 claims a toy judgement preceded a non-toy judgement by the `judged_at` timestamp, which records judge activity rather than experiment time. No sequential test is run over teams.
+The preregistered text filter selected 2,723 of 10,925 distinct claims. Of the selected claims, 1,628 had unanimous labels across logbooks and 1,095 had conflicting labels. The unanimous-only sensitivity counts each label separately below; the conflicted category is a distinct descriptive group, not a sequential trajectory. Among these claims, 865 had both a `toy` and a non-toy judgement across logbooks; `toy` carries no direction, so these are label co-occurrences, not early verifications. In 254 claims a toy judgement preceded a non-toy judgement by the `judged_at` timestamp, which records judge activity rather than experiment time. No sequential test is run over teams.
 
 The label-noise sensitivity flips decisive labels independently at each rate. The intervals below are 2.5th and 97.5th percentiles across 1,000 perturbations, not confidence intervals for judge accuracy.
 
