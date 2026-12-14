@@ -22,6 +22,29 @@ Items marked **REPORT BACK** must be reported to the author before anything is b
 | E7 | Property-style tests in Phase 2 will be Monte Carlo checks with fixed seeds; `hypothesis` will be added as a dev dependency only if a test genuinely needs generated inputs | Keeps dependencies minimal. |
 | E8 | Binomial proportions in all reported tables carry 95% Wilson score intervals | Well behaved near 0 and 1, which is where error rates live. |
 
+### 2026-12-14: revocable verification extension (approved for evaluation)
+
+Use the registered verification level `alpha_V = 0.05` and a separate revocation level
+`alpha_R = 0.05`, uniformly spent across the 20 registered scale steps (`alpha_R / 20` per
+step). Use the vectorized Hoeffding confidence sequence within each scale. Revoke only at a
+later scale than the initial e-process verification, when that scale's upper confidence endpoint
+falls at or below `m0`. Report the combined bound `alpha_V + alpha_R = 0.10` for either a false
+verification under the all-scales null or a false revocation at a scale where the claim holds.
+This is approved as an evaluated extension, not as a novelty claim. The assumptions and limits
+in `EXTENSION_PROPOSAL.md` apply.
+
+### 2026-12-14: Track B label-noise sensitivity
+
+For sensitivity (c) in Q4, independently flip each decisive claim judgement (`verified` or
+`falsified`) to its opposite with probability 0.05, 0.10, or 0.20. Keep `toy` and `inconclusive`
+unchanged and count them as not verified in the primary binary summary. Use a fixed seed derived
+from the registered base seed, run 1,000 perturbation replicates per rate, and report the mean and
+2.5th/97.5th percentiles of the fraction of selected scale-dependent claims with conflicting
+decisive labels after perturbation. This is a sensitivity illustration under
+symmetric independent errors, not an estimate of judge accuracy or a correction to the labels.
+Raw verdict labels are not e-values; e-BH will only be applied to valid e-values from a procedure,
+not to counts or binary verdicts.
+
 ## Decision log
 
 ### 2026-11-30: author answers to Q1 to Q13
@@ -248,6 +271,30 @@ $k = 1024$), and the attention / Frank-Wolfe paper (counterexample violations fi
 $t = 224$, about 3,800, and 6,416 steps). E-processes and confidence sequences are applied only
 here, where a real sequence over scale exists.
 
+### 2026-12-14: Track C case selection preregistration
+
+The eligible unit is one unique paper–claim–axis sweep. It must meet all of these criteria using
+source availability and extraction quality alone, without inspecting whether the outcome supports
+or contradicts the claim:
+
+1. It appears in a public logbook included in the frozen verdict snapshot.
+2. A source-linked artifact reports at least three distinct, explicitly ordered values on a named
+   scale axis, with units and a declared range.
+3. It reports the same numeric metric for the same method and comparator at each value.
+4. The logbook URL and artifact identifier can be recorded, and every extracted value can be
+   checked against that artifact.
+5. If multiple logbooks report the same paper, claim, axis, and measurement definition, retain the
+   lexicographically smallest Hugging Face Space id that meets the evidence criteria. Do not
+   select among duplicates based on verdict or direction of the results.
+
+Enumerate and screen the complete candidate corpus. Rank eligible cases by the SHA-256 digest of
+the canonical key `orid:claim_id:axis_name:measurement_definition`; take the first 30 by digest
+order. This deterministic hash sample is the primary Track C set. It reduces discretion after
+eligibility screening but is not a representative sample of ML research. Do not add named seed
+cases by hand; include them only if selected by this rule. If fewer than 15 eligible cases exist,
+report the actual count and reasons. Log every screened candidate and its inclusion or exclusion
+reason before running any method on the extracted values.
+
 ## Metrics
 
 Fixed on 2026-11-30, before any simulation or experiment was run.
@@ -300,11 +347,15 @@ All five metrics are compared across procedures on the same replicates or claims
   Royal Statistical Society, Series B*, 84(3).
 - Ramdas, A., Grünwald, P., Vovk, V., and Shafer, G. (2023). Game-theoretic statistics and safe
   anytime-valid inference. *Statistical Science*, 38(4).
-- Shekhar, S., and Ramdas, A. (2023). Nonparametric two-sample testing by betting. *IEEE
-  Transactions on Information Theory*. TODO: verify citation (volume and issue).
+- Shekhar, S., and Ramdas, A. (2024). Nonparametric two-sample testing by betting. *IEEE
+  Transactions on Information Theory*, 70(2), 1178–1203. https://doi.org/10.1109/TIT.2023.3305867.
+- Shekhar, S., and Ramdas, A. (2025). Corrections to “Nonparametric two-sample testing by
+  betting.” *IEEE Transactions on Information Theory*, 71(12), 9804–9806.
+  https://doi.org/10.1109/TIT.2025.3614420.
 - Waudby-Smith, I., and Ramdas, A. (2024). Estimating means of bounded random variables by
   betting. *Journal of the Royal Statistical Society, Series B*, 86(1).
 - Grünwald, P., de Heide, R., and Koolen, W. (2024). Safe testing. *Journal of the Royal
-  Statistical Society, Series B*. TODO: verify citation (volume and issue).
-- Hugging Face (2026). "What We Learned by Reproducing 2,200 papers from ICML" (blog post).
-  TODO: verify citation (URL).
+  Statistical Society: Series B (Statistical Methodology)*, 86(5), 1091–1128.
+  https://doi.org/10.1093/jrsssb/qkae011.
+- Hugging Face. (2026, August 13). What We Learned by Reproducing 2,200 papers from ICML.
+  https://huggingface.co/blog/icml-2026-open-reproductions.

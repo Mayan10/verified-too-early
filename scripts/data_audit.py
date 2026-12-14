@@ -17,6 +17,7 @@ from verified_too_early.data.validate import assert_valid, validate_raw
 OUTPUT = RESULTS_DIR / "data_audit.json"
 SUMMARY = ROOT / "docs" / "notes" / "data_audit_summary.md"
 HAND_CHECK = DATA_DIR / "cache" / "filter_hand_check.md"
+HAND_CHECK_KEY = DATA_DIR / "cache" / "filter_hand_check_key.json"
 
 
 def main() -> int:
@@ -45,10 +46,13 @@ def main() -> int:
     OUTPUT.write_text(json.dumps(audit, indent=2, sort_keys=False) + "\n", encoding="utf-8")
     SUMMARY.write_text(render_markdown(audit), encoding="utf-8")
     HAND_CHECK.parent.mkdir(parents=True, exist_ok=True)
-    HAND_CHECK.write_text(render_hand_check(audit, claims), encoding="utf-8")
+    hand_check, hand_check_key = render_hand_check(audit, claims)
+    HAND_CHECK.write_text(hand_check, encoding="utf-8")
+    HAND_CHECK_KEY.write_text(hand_check_key, encoding="utf-8")
     print(f"wrote {OUTPUT}")
     print(f"wrote {SUMMARY}")
     print(f"wrote {HAND_CHECK} (not committed)")
+    print(f"wrote {HAND_CHECK_KEY} (private mapping, not committed)")
     return 0
 
 

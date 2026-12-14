@@ -94,10 +94,18 @@ pipeline.
 - Counts reported in the Hugging Face post (as summarised by the author) differ slightly from the
   counts in the frozen snapshot; this audit reports what is in the snapshot.
 
+## Track B outputs
+
+`make track-b` writes `results/real/track_b_claims.csv`, a per-claim co-occurrence summary,
+`track_b_summary.json`, and `track_b_label_noise.csv`. The latter runs the dated symmetric
+label-flip sensitivity from `docs/DECISIONS.md`. The chronological judgement fields only describe
+when a final logbook revision was judged; they do not order experiments. None of these outputs
+turns `toy` into a directional observation or justifies an e-process over teams.
+
 ## References
 
 - Verdicts dataset: <https://huggingface.co/datasets/ICML-2026-agent-repro/verdicts>
 - Challenge Space: <https://huggingface.co/spaces/ICML-2026-agent-repro/challenge>
 - Judge Space: <https://huggingface.co/spaces/ICML-2026-agent-repro/logbook-judge>
-- Hugging Face (2026). "What We Learned by Reproducing 2,200 papers from ICML". TODO: verify
-  citation (URL).
+- Hugging Face. (2026, August 13). What We Learned by Reproducing 2,200 papers from ICML.
+  https://huggingface.co/blog/icml-2026-open-reproductions.

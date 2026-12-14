@@ -2,8 +2,7 @@
 
 One short note per module, written so that every part of the method can be explained and defended.
 Each note states what the method is, why it is used here, the key equation, and a reference.
-Citations are only included when the reference is certain; anything uncertain is marked
-`TODO: verify citation`.
+Citations are only included when the reference has been checked against a primary source.
 
 | Note | Module | Status |
 |------|--------|--------|
