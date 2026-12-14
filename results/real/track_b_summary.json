@@ -1,0 +1,27 @@
+{
+  "n_claims_in_snapshot": 10925,
+  "n_quantitative_scale_dependent_claims": 2723,
+  "n_selected_claims_with_toy_and_non_toy": 865,
+  "n_selected_with_toy_and_verified": 641,
+  "n_selected_with_toy_and_falsified": 128,
+  "n_selected_with_verified_and_falsified": 137,
+  "n_selected_unanimous_across_logbooks": 1628,
+  "n_selected_conflicted_across_logbooks": 1095,
+  "unanimous_selected_by_label": {
+    "verified": 377,
+    "falsified": 51,
+    "toy": 387,
+    "inconclusive": 813
+  },
+  "conflicted_selected_by_label_presence": {
+    "verified": 1224,
+    "falsified": 242,
+    "toy": 1252,
+    "inconclusive": 1657
+  },
+  "n_selected_with_multiple_judged_at_values": 1472,
+  "n_selected_with_tier_pair_and_multiple_judged_at_values": 865,
+  "n_selected_with_toy_judgement_before_later_non_toy_judgement": 254,
+  "interpretation": "Co-occurrence of labels across logbooks only. Toy is directionless. judged_at is the time of final judging, not experiment time. Unanimity/conflict counts are descriptive. Raw verdict labels are not e-values, so e-BH is not applicable. No sequential test is justified.",
+  "source": "results/data_audit.json frozen verdict snapshot, claim identity per data loader"
+}

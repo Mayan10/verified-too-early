@@ -1,0 +1,54 @@
+% Generated from results/ by paper/generate_results.py.
+\newcommand{\PrimaryResultsTable}{
+\begin{tabular}{lccc}
+\toprule
+Method & No-effect false verification & Constant-effect power & Fade premature verification \\
+\midrule
+Naive peeking & 17.8\% (17.11\%, 18.61\%) & 99.9\% (99.84\%, 99.96\%) & 76.0\% (75.48\%, 76.42\%) \\
+O'Brien--Fleming & 4.9\% (4.47\%, 5.32\%) & 99.8\% (99.70\%, 99.88\%) & 38.6\% (38.03\%, 39.09\%) \\
+aGRAPA e-process & 2.8\% (2.50\%, 3.15\%) & 93.7\% (93.23\%, 94.18\%) & 43.7\% (43.19\%, 44.28\%) \\
+Beta-mixture e-process & 3.6\% (3.26\%, 3.99\%) & 94.8\% (94.35\%, 95.22\%) & 47.3\% (46.74\%, 47.84\%) \\
+\bottomrule
+\end{tabular}
+}
+\newcommand{\RevocationResultsTable}{
+\begin{tabular}{llcc}
+\toprule
+Verification method & Family & Fading claims revoked & False revocation \\
+\midrule
+Naive peeking & binary & 32.7\% (32.14\%, 33.17\%) & 0.0\% (0.00\%, 0.02\%) \\
+O'Brien--Fleming & binary & 17.7\% (17.15\%, 18.22\%) & 0.0\% (0.00\%, 0.02\%) \\
+aGRAPA e-process & binary & 28.8\% (28.16\%, 29.42\%) & 0.0\% (0.00\%, 0.02\%) \\
+aGRAPA e-process & bounded & 33.4\% (32.95\%, 33.92\%) & 0.0\% (0.00\%, 0.02\%) \\
+Beta-mixture e-process & binary & 29.4\% (28.79\%, 30.02\%) & 0.0\% (0.00\%, 0.02\%) \\
+\bottomrule
+\end{tabular}
+}
+\newcommand{\LabelNoiseTable}{
+\begin{tabular}{ccc}
+\toprule
+Flip rate & Mean conflict & Perturbation quantiles \\
+\midrule
+5.0\% & 9.4\% & [8.8\%, 10.1\%] \\
+10.0\% & 12.4\% & [11.6\%, 13.1\%] \\
+20.0\% & 15.8\% & [15.2\%, 16.5\%] \\
+\bottomrule
+\end{tabular}
+}
+\newcommand{\TrackCMethodResultsTable}{
+\begin{tabular}{p{0.38\linewidth}cc}
+\toprule
+Method & Crossing & Revoked later \\
+\midrule
+Naive peeking & 32 & No\\
+Bonferroni & 56 & No\\
+Pocock & 56 & No\\
+O'Brien--Fleming & 56 & No\\
+Constant-bet e-process & 56 & No\\
+aGRAPA e-process & 56 & No\\
+Plug-in e-process & 56 & No\\
+Bet-mixture e-process & 56 & No\\
+Beta-mixture e-process & 56 & No\\
+\bottomrule
+\end{tabular}
+}

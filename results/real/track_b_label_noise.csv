@@ -1,0 +1,4 @@
+flip_probability,n_claims,n_draws,mean_conflicted_share,perturbation_q025,perturbation_q975,seed_key,interpretation
+0.05,2723,1000,0.09413367609254497,0.08777084098420859,0.10062431142122659,"make_rng(301, 0, draw)","symmetric independent label error sensitivity, not estimated accuracy"
+0.1,2723,1000,0.12367352185089973,0.11641571795813441,0.13073815644509731,"make_rng(301, 1, draw)","symmetric independent label error sensitivity, not estimated accuracy"
+0.2,2723,1000,0.15827029012118987,0.15167095115681234,0.16452442159383032,"make_rng(301, 2, draw)","symmetric independent label error sensitivity, not estimated accuracy"

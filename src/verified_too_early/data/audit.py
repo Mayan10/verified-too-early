@@ -5,6 +5,7 @@ Every number in ``results/data_audit.json`` and ``docs/notes/data.md`` comes fro
 
 from __future__ import annotations
 
+import json
 from collections.abc import Mapping
 from typing import Any
 
@@ -19,6 +20,7 @@ DECISIVE = ("verified", "falsified")
 
 #: RNG key for the hand-check sample of the claim filter (see config.make_rng).
 FILTER_SAMPLE_KEY = 101
+FILTER_SHUFFLE_KEY = 102
 
 
 def _int(x: Any) -> int:
@@ -366,19 +368,30 @@ def render_markdown(audit: Mapping[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def render_hand_check(audit: Mapping[str, Any], claims: pd.DataFrame) -> str:
-    """Claim texts for the hand-check sample, without verdicts or evidence."""
+def render_hand_check(audit: Mapping[str, Any], claims: pd.DataFrame) -> tuple[str, str]:
+    """Return a shuffled, blinded labeling sheet and its private source key."""
     text_by_id = claims.drop_duplicates("claim_id").set_index("claim_id")["claim_text"]
     sample = audit["preregistered_filter"]["hand_check_sample"]
+    selected = set(sample["selected"])
+    ids = [
+        (cid, cid in selected) for group in ("selected", "not_selected") for cid in sample[group]
+    ]
+    rng = make_rng(FILTER_SHUFFLE_KEY)
+    order = rng.permutation(len(ids))
+    shuffled = [ids[int(i)] for i in order]
     lines = [
         "# Filter hand-check sample",
         "",
-        "Claim texts only. Mark each as scale-dependent "
-        "(yes or no) without looking up its verdict.",
+        "For each claim, mark **yes** only if it makes a quantitative claim whose truth could "
+        "change with scale, as defined by the pre-registered filter in `docs/DECISIONS.md`. "
+        "Otherwise mark **no**. Use only the text below; do not look up verdicts or evidence.",
         "",
+        "| Item | Claim | Your label (yes/no) |",
+        "|---|---|---|",
     ]
-    for group in ("selected", "not_selected"):
-        lines += [f"## {group}", ""]
-        lines += [f"- [ ] `{cid}`: {text_by_id[cid]}" for cid in sample[group]]
-        lines.append("")
-    return "\n".join(lines)
+    key: dict[str, dict[str, str | bool]] = {}
+    for index, (cid, was_selected) in enumerate(shuffled, start=1):
+        item_id = f"item-{index:03d}"
+        lines.append(f"| {item_id} | {text_by_id[cid]} |  |")
+        key[item_id] = {"claim_id": cid, "selected": was_selected}
+    return "\n".join(lines) + "\n", json.dumps(key, indent=2) + "\n"

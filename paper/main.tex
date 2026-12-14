@@ -1,0 +1,131 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{hyperref}
+\makeatletter
+\input{style/icml2027/icml2027.sty}
+\makeatother
+\usepackage[capitalize,noabbrev]{cleveref}
+\input{generated_results.tex}
+\input{generated_tables.tex}
+
+\icmltitlerunning{Anytime Evidence and Scale Persistence}
+
+\begin{document}
+\twocolumn[\icmltitle{Anytime-Valid Evidence Does Not Certify Scale Persistence}]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Anytime-valid tests control false rejection of a specified null under optional stopping. They do not, by themselves, guarantee that a detected effect persists as the scale of a machine-learning experiment grows. We study this distinction using registered simulations and a descriptive audit of a frozen reproduction-verdict snapshot. In simulations, the registered e-process controls false verification under the all-scales null, while naive repeated fixed-sample testing does not. In fading-effect settings, early crossings can precede later loss of the effect. A separately-budgeted scale-local confidence-sequence rule can revoke a verification under its stated assumptions, at a measurable cost in power. The verdict snapshot contains no native scale sequence: its labels can describe disagreement and tier co-occurrence, but cannot estimate sequential fading. Our results characterize the boundary between anytime validity and scale persistence; they do not estimate how often machine-learning findings fade in practice.
+\end{abstract}
+
+\section{Introduction}
+Machine-learning experiments often evaluate a claim over increasing model, data, or compute scales. A sequential test can remain valid when the analyst inspects results repeatedly and stops at a data-dependent time. This guarantee is valuable, but its scope is easy to overread: evidence against a null that an effect is absent at every observed scale is not evidence that the effect persists at all later scales.
+
+We make this distinction explicit. Our primary question is methodological: what does an anytime-valid crossing certify when the effect is scale-dependent, and how often does an early crossing remain true at the final registered scale in specified synthetic settings? We also audit a public, frozen reproduction-verdict snapshot. The audit has repeated labels and a directionless ``toy'' tier, but no per-claim scale axis. We therefore keep the audit descriptive and do not treat it as a real-world fading-rate estimate.
+
+Our contributions are: (1) a comparison of registered sequential and group-sequential methods over null, constant, fading, late-onset, and robustness settings; (2) a preregistered revocation extension that spends a separate error budget across scales and reports its empirical power cost; and (3) a reproducible verdict-tier audit with an explicit label-noise sensitivity. The extension is an application of time-uniform confidence sequences, not a new confidence-sequence or change-detection method.
+
+\section{Scope and guarantees}
+At scale step $s$, observe bounded $X_{s,1},\ldots,X_{s,n}$ with current mean $\mu_s$. The primary null is the intersection null $H_0: \mu_s\le m_0$ for every observed step $s$. For a valid nonnegative e-process $E_t$ with initial expectation at most one under this null, Ville's inequality gives $\Pr_{H_0}(\sup_t E_t\ge 1/\alpha)\le\alpha$ \cite{howard2021,wang2022}. Crossing therefore supports the claim that the all-scales null is false at at least one observed scale. It does not establish persistence at larger scales, causal validity, external validity, or that the sampling design matches a real training pipeline.
+
+For bounded observations we compare predictable betting processes; for binary observations we also use a beta-mixture process. Classical comparators include repeated fixed-sample tests, Bonferroni, Pocock, and O'Brien--Fleming boundaries. The full registered definitions and parameter grids are in the repository's supplement. All simulations use fixed seeded streams and 95\% Wilson intervals for proportions.
+
+\section{Registered simulation study}
+We simulate four registered regimes: no effect, a constant positive effect, a scale-fading effect, and a late-appearing effect. The fading grid varies onset and decay. Separate robustness settings increase noise with scale or slightly misdeclare the bounded range. Each cell has 10,000 replicates as recorded in the generated result tables. The Monte Carlo mixture and all model parameters are fixed in the experiment specification before execution.
+
+Under the binary no-effect setting, the aGRAPA e-process false-verification estimate is \SimEFalse, compared with \SimPeekingFalse for naive repeated peeking (\cref{fig:typei}). This is an estimate under the registered simulation and its Monte Carlo interval, not a universal guarantee for misspecified data. In fading settings, the registered premature-verification measure for aGRAPA is \SimFadePVR (\cref{fig:fade}); the rate depends on fade onset and decay. These are synthetic frequencies conditional on the chosen mixture, not estimated frequencies in deployed machine-learning research.
+
+\begin{table*}[t]
+\centering
+\PrimaryResultsTable
+\caption{Selected binary simulation rates at $\alpha=0.05$. Entries show point estimates and 95\% Wilson intervals. Premature verification is conditioned on the registered fade cells where the claim fails at the final scale.}
+\label{tab:primary}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/type_i_error.pdf}
+\caption{False verification by number of looks under the registered binary no-effect setting. Bands are 95\% Wilson intervals.}
+\label{fig:typei}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/fade_grid.pdf}
+\caption{Premature verification across the registered binary fade-rate and onset grid. The outcome is known by construction.}
+\label{fig:fade}
+\end{figure}
+
+\section{Revocation extension}
+The approved extension retains the primary verification threshold $1/\alpha_V$ with $\alpha_V=0.05$. After crossing, it monitors the scale-local Hoeffding confidence sequence at each of 20 registered scale steps, spending $\alpha_R/20$ per step for $\alpha_R=0.05$. It revokes only at a later scale whose upper confidence endpoint is at or below $m_0$. A union bound gives at most $\alpha_V+\alpha_R=0.10$ for either false verification under the intersection null or false revocation when the relevant scale mean is above $m_0$, subject to the validity assumptions and registered filtration. The Bonferroni-spent Hoeffding sequence can be conservative; delayed or missed revocation is a power cost. This is an evaluated design choice, not a novelty claim, and it is related to established confidence-sequence methods \cite{howard2021}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/revocable_extension.pdf}
+\caption{Revocation among initially verified fading claims and observed false revocations in always-holding settings. Intervals are Wilson intervals; see generated results for method-level counts.}
+\label{fig:revoke}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\RevocationResultsTable
+\caption{Observed revocation rates in registered simulations. False revocation is measured in always-holding settings; intervals are 95\% Wilson intervals.}
+\label{tab:revocation}
+\end{table*}
+
+\section{Descriptive verdict audit}
+The frozen snapshot contains \TrackBClaims distinct text-linked claims, of which the preregistered text-only screen selects \TrackBSelected as quantitative and scale-referencing. Of the selected claims, \TrackBUnanimous have unanimous labels across logbooks and \TrackBConflicted have conflicting labels. In the unanimous-only sensitivity, \TrackBUnanimousVerified are verified, \TrackBUnanimousFalsified falsified, \TrackBUnanimousToy toy, and \TrackBUnanimousInconclusive inconclusive. A separate cross-label count finds \TrackBConflicts claims with both verified and falsified labels. These are descriptive groups, not ordered within-experiment trajectories. `toy' has no direction in the source; `judged\_at' timestamps record final judging activity, not experiment chronology. Thus neither field identifies an early verification followed by scale failure. The labels are not valid e-values, so e-BH is not applied to this audit.
+
+We independently flip decisive labels at 5\%, 10\%, and 20\% as a sensitivity illustration. At the 20\% setting, the mean share with conflicting decisive labels is \TrackBNoiseMean, with the 2.5th--97.5th perturbation quantiles [\TrackBNoiseLow,\TrackBNoiseHigh]. These are Monte Carlo quantiles under a symmetric independent-flip scenario, not confidence intervals and not estimates of judge accuracy. The primary filter's precision and recall remain unknown until its blinded author-labelled sample is returned.
+
+\begin{table}[t]
+\centering
+\LabelNoiseTable
+\caption{Label-flip sensitivity; whiskers are simulation quantiles.}
+\label{tab:noise}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/verdict_audit.pdf}
+\caption{Descriptive label totals, selected-claim co-occurrence, and the registered label-flip sensitivity. Labels are not treated as e-values.}
+\label{fig:verdict}
+\end{figure}
+
+\section{Exploratory source-checked scale sweep}
+One publicly accessible logbook exposes 100 block means of 1,000 network initializations at each of four hidden widths (32, 56, 100, and 220). We transformed each diagonal NTK block mean into a bounded indicator of whether it was closer to the source's first-order or infinite-width prediction, with exact ties mapped to 0.5. The source summary had been inspected during screening before this transform was set, so this analysis is exploratory/post hoc. The frozen claim says ReLU, while the logbook describes a GeLU experiment.
+
+On the resulting 400-value stream, \TrackCVerifiedMethods{} of the registered procedures crossed their verification thresholds; \TrackCRevokedMethods{} were later revoked by the width-local Hoeffding monitor using the approved $\alpha_R/20=0.0025$ per-width level. The four-width table reports the first crossing width and later revocation status. The left panel shows per-width score means with the separately-spent Hoeffding confidence sequences. A single selected case, found by heuristic README triage whose recall is unknown, is not a population estimate. The classical t and group-sequential results also rely on their usual sampling approximations; the e-process guarantee requires the stated bounded conditional-mean and block-independence assumptions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/track_c_case_study.pdf}
+\caption{Exploratory Track C case. Left: mean bounded closeness score by width with scale-local Hoeffding confidence sequences at $\alpha_R/20=0.0025$. Right: the width containing each method's first threshold crossing. Results are descriptive for one post hoc case.}
+\label{fig:trackc}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\TrackCMethodResultsTable
+\caption{First crossing width and subsequent revocation by method (neurons). No later-width revocation occurred.}
+\label{tab:trackc}
+\end{table}
+
+\section{Limitations and conclusion}
+The simulations establish behavior only under their registered data-generating processes. Their aggregate rates depend on the chosen mixture of fade rates, onsets, observation ranges, and sample sizes. The verdict audit uses one LLM judge, noisy labels, a coarse unvalidated text filter, and no native scale axis; labels across independent logbooks are not a sequential sample. Of the frozen logbooks, the current public-only screen retrieved \TrackCAccessible{} READMEs; \TrackCInaccessible{} returned 401 without credentials and \TrackCMissing{} were missing or unavailable at the frozen revision. Another \TrackCUnresolved{} remain unresolved after rate limiting. A broad README keyword triage flags \TrackCTriageCandidates{} repositories for manual review; it does not determine eligibility and its recall is unknown. Source review found \TrackCSourceEligible{} candidate with repeated per-scale block observations among those flagged READMEs. Its source and summary were read before the bounded transform was fixed, so the Track C method comparison is exploratory/post hoc. The frozen claim text says ReLU, while the source describes a GeLU experiment. Neither the heuristic screen nor this single case supports a population claim about ML findings.
+
+The operational lesson is narrow: anytime validity protects the stated null under optional stopping, while scale persistence is a different property that requires later-scale evidence and assumptions. In controlled simulations, a separately-budgeted revocation monitor can express that distinction, with an explicit multiplicity and power cost. A real-world persistence estimate requires validated scale sweeps with source-checked values.
+
+\section*{AI Disclosure Statement}
+Generative AI tools assisted with research ideation, experimental design and preregistration documentation, software implementation, analysis scripts and interpretation, literature review, and drafting of the paper, figures, documentation, and presentation materials. They did not access credentials or execute third-party repository code. The author is responsible for reviewing all code, analyses, source checks, references, claims, and wording.
+
+\section*{Impact Statement}
+This work studies how sequential evidence should be interpreted when experimental effects change with scale. The methods can help researchers avoid overstating what an early statistical crossing establishes. The simulations are synthetic and the verdict audit is limited to one language-model judge, so the results do not estimate how often published machine-learning findings fail to persist. We identify no specific societal risk beyond the general risk that statistical tools can be misapplied; we state the assumptions and scope of the guarantees to reduce that risk.
+
+\bibliography{references}
+\bibliographystyle{style/icml2027/icml2027}
+\end{document}

@@ -39,11 +39,13 @@ typically much tighter than Hoeffding. It is computed on a grid of 1,000 candida
 by half a grid cell, and reported as the hull of the non-excluded points (conservative if that
 set is not an interval).
 
-Waudby-Smith and Ramdas (2024) state the hedged capital as the maximum
-$\max\{\theta K_t^{+}, (1-\theta) K_t^{-}\}$ (TODO: verify against the paper). This repository
-uses the average $\theta K_t^{+} + (1-\theta) K_t^{-}$ with $\theta = 1/2$. The average is a
-mixture of two test supermartingales, so it is itself one at the true mean and coverage holds;
-it is never smaller than the maximum, so it excludes at least as many candidates.
+Waudby-Smith and Ramdas (2024, Section 4.4) define the hedged capital using the maximum
+$\max\{\theta K_t^{+}, (1-\theta) K_t^{-}\}$. The repository instead uses the equal-weight
+mixture $\tfrac12 K_t^{+} + \tfrac12 K_t^{-}$. Each component is a test supermartingale at the
+candidate mean, so their average is also a test supermartingale and gives valid coverage. The
+average is no larger than the maximum, so it can exclude fewer candidate means and produce a
+wider confidence sequence. We refer to the implementation as the mixture confidence sequence;
+it is a valid variant, not an exact reproduction of the paper's hedged-capital construction.
 
 ## Scale-local confidence sequence (Q5, guarantee layer)
 
@@ -74,4 +76,5 @@ reported.
 - Howard, S. R., Ramdas, A., McAuliffe, J., and Sekhon, J. (2021). Time-uniform, nonparametric,
   nonasymptotic confidence sequences. *Annals of Statistics*, 49(2).
 - Waudby-Smith, I., and Ramdas, A. (2024). Estimating means of bounded random variables by
-  betting. *Journal of the Royal Statistical Society, Series B*, 86(1).
+  betting. *Journal of the Royal Statistical Society: Series B (Statistical Methodology)*,
+  86(1), 1–27. https://doi.org/10.1093/jrsssb/qkad009.
