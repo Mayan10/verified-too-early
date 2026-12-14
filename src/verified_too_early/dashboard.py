@@ -280,6 +280,11 @@ class Dashboard(App[None]):
         candidates = 0
         if screen_path.exists():
             candidates = int(pd.read_csv(screen_path).triage_candidate.sum())
+        review_path = self.root / "real" / "track_c_case_review.csv"
+        source_eligible = 0
+        if review_path.exists():
+            review = pd.read_csv(review_path)
+            source_eligible = int((review.status == "source_eligible_transform_pending").sum())
         unresolved = sum(
             int(counts.get(name, 0)) for name in ("not_attempted", "rate_limited", "retryable")
         )
@@ -291,8 +296,9 @@ class Dashboard(App[None]):
             f"{int(counts.get('unavailable', 0)):,} · unresolved after rate limits: "
             f"{unresolved:,}.\n\n"
             f"README keyword triage flagged {candidates} potential artifact repositories. "
-            "These are not eligibility decisions. No scale sweep has yet passed source review, "
-            "so no deterministic case sample is selected."
+            f"Source review found {source_eligible} candidate with raw per-scale observations. "
+            "The transform is pending approval; no Track C method has run. The keyword triage "
+            "is heuristic and its recall is unknown."
         )
 
     def _setup_track_c(self) -> None:

@@ -237,7 +237,7 @@ The label-noise sensitivity flips decisive labels independently at each rate. Th
 
 Track C public-source screening status is reported below.
 
-The frozen list has 6,885 logbooks. The completed public-only screen has 6,885 final fetch outcomes: 6,135 anonymously accessible READMEs and 510 inaccessible without credentials, and 240 missing or unavailable at the frozen revision. 0 logbooks remain unresolved. The static artifact probe found 174 linked files: 161 available, 12 missing, and 1 unavailable. The README keyword triage flagged 37 repositories for manual review; this is not an eligibility decision. Source-level eligibility and the usable case count have not yet been established; no Track C method has been run.
+The frozen list has 6,885 logbooks. The completed public-only screen has 6,885 final fetch outcomes: 6,135 anonymously accessible READMEs and 510 inaccessible without credentials, and 240 missing or unavailable at the frozen revision. 0 logbooks remain unresolved. The static artifact probe found 174 linked files: 161 available, 12 missing, and 1 unavailable. The README keyword triage flagged 37 repositories for manual review; this is not an eligibility decision. Source review found one candidate with 100 raw block means at each of four hidden widths, plus a same-paper duplicate without a source artifact. The candidate's source and summary had already been read during screening, so any method comparison must be exploratory/post hoc. Its bounded transform awaits author approval; no Track C method has been run. The README triage is heuristic and does not establish complete-corpus recall or representativeness.
 
 ### Ablations and sensitivity
 

@@ -1,7 +1,9 @@
 # Track C selection rule: options for preregistration
 
-**Approved 2026-12-14 and preregistered in `docs/DECISIONS.md`. Nothing has been collected for
-Track C yet.** The selected policy is the deterministic hash sample from all eligible cases.
+**Approved 2026-12-14 and preregistered in `docs/DECISIONS.md`.** The public-only screen is
+complete; 37 READMEs were flagged for source review. One source-eligible raw sweep has been found
+so far, and no method has been run. The selected policy is the deterministic hash sample from all
+eligible cases.
 
 An eligible unit would be one unique paper–claim–axis sweep where a public logbook artifact has
 at least three distinct, explicitly ordered values on a named scale axis; gives units and the

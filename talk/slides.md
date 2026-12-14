@@ -62,9 +62,9 @@ Speaker note: After primary verification at alpha 0.05, the registered extension
 - Anytime validity and scale persistence are different properties.
 - Synthetic fade rates are measurable under a stated mixture.
 - Repeated verdict labels are descriptive, not a scale sequence.
-- Public artifacts must expose source-checkable scale sweeps before a real-data persistence estimate is possible.
+- One public source-checked sweep currently exposes 400 raw block means across four hidden widths; this is a single exploratory case, not a persistence estimate.
 
-Speaker note: Leave time for the limitation. Track C's public-only scan encountered inaccessible repositories and rate limits; report actual usable cases from the generated manifest when screening completes. No population rate is justified from this audit.
+Speaker note: Leave time for the limitation. Track C's public-only scan encountered inaccessible repositories and rate limits. One candidate was found among 37 README keyword flags; triage recall is unknown. Its source and summary were read before the proposed bounded transform, so any comparison is exploratory/post hoc. The transform still awaits approval. No population rate is justified.
 
 ---
 

@@ -64,6 +64,8 @@ coverage budget controls false revocation at any scale where the claim holds. Th
 | `results/sim/cs_example.csv` | One seeded path comparing current-scale and pooled intervals with a fixed-sample t interval. |
 | `results/real/track_b_claims.csv` | One row per derived claim ID, with verdict co-occurrences and judgement times. |
 | `results/real/track_b_label_noise.csv` | Variation across the registered random-flip perturbations, not a confidence interval for judge accuracy. |
+| `results/real/track_c_scale_observations.csv` | 400 source-verified raw block means from one public four-width sweep, with pinned artifact provenance and source predictions. |
+| `results/real/track_c_case_review.csv` | The candidate's SHA-256 selection rank and a same-paper duplicate exclusion; the bounded transform is pending approval. |
 | `docs/figures/*.pdf` and `*.png` | Plot exports derived from the result tables. |
 
 ## Reading Track B carefully
@@ -88,6 +90,12 @@ reads those outputs; it does not fetch data. `vte replicate --quick` checks the 
 pipeline in a disposable copy without downloading data or rerunning simulations. The full
 `vte replicate` still depends on completion of `make experiments`.
 
-The remaining major dependency is Track C. It needs a complete public-source screen, manual checks
-of the deterministic hash-selected artifacts, and an honest report if fewer than 15 cases meet the
-registered criteria.
+The Track C screen found one public sweep with 100 raw block means at each of four hidden widths.
+The source and summary were read during screening, before the proposed transform was written, so
+any method comparison must be labeled exploratory/post hoc. The proposal maps each `theta_00`
+block mean to whether it is closer to the source's first-order or infinite-width prediction,
+using an exact 0.5 for ties. It remains unapproved, and no method has been run. The claim says
+ReLU while the logbook source describes GeLU. A second logbook for the same paper has no
+source-linked scale artifact and is excluded. The 37 README keyword flags are heuristic, so the
+screen does not establish corpus-wide recall or representativeness. Even if approved, one case is
+well below the 15-case target and supports only an exploratory case study.

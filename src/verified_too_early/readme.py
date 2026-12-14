@@ -568,8 +568,12 @@ def real_data_section() -> str:
             f"{artifact_status.get('unavailable', 0):,} unavailable. "
             "The README keyword triage flagged "
             f"{triage_candidates:,} repositories for manual review; this is not an eligibility "
-            "decision. Source-level eligibility and the usable case count have not yet been "
-            "established; no Track C method has been run."
+            "decision. Source review found one candidate with 100 raw block means at each of "
+            "four hidden widths, plus a same-paper duplicate without a source artifact. The "
+            "candidate's source and summary had already been read during screening, so any "
+            "method comparison must be exploratory/post hoc. Its bounded transform awaits "
+            "author approval; no Track C method has been run. The README triage is heuristic "
+            "and does not establish complete-corpus recall or representativeness."
         )
     return "### Real data\n\n" + body + "\n\n" + track_c_text
 

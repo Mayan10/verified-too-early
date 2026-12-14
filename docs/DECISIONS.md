@@ -295,6 +295,24 @@ cases by hand; include them only if selected by this rule. If fewer than 15 elig
 report the actual count and reasons. Log every screened candidate and its inclusion or exclusion
 reason before running any method on the extracted values.
 
+### 2026-12-14: Track C raw-observation requirement (author approved)
+
+For a case to be usable by the sequential methods, require source-verified per-scale raw
+observations and a bounded transform specified before those methods are run. Aggregate means,
+standard errors, and confidence intervals alone do not qualify as observations. The author
+approved this rule on 2026-12-14. The exact transform is not yet approved; see
+`TRACK_C_TRANSFORM_PROPOSAL.md`. No Track C method has been run.
+
+### 2026-12-14: Exploratory Track C transform proposal (approval pending)
+
+During source screening, one candidate was found with 100 raw block means at each of four hidden
+widths. The source and its existing summary report were read before specifying a transform.
+Therefore any method comparison using this case must be reported as exploratory/post hoc, even if
+a transform is now fixed. The proposal compares each raw diagonal NTK block mean's absolute
+distance to the first-order and infinite-width predictions, mapping closer-to-first-order to 1,
+closer-to-infinite-width to 0, and exact ties to 0.5. This rule is in
+`TRACK_C_TRANSFORM_PROPOSAL.md`; it is not used until the author approves it.
+
 ## Metrics
 
 Fixed on 2026-11-30, before any simulation or experiment was run.
