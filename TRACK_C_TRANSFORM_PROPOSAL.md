@@ -1,9 +1,8 @@
 # Track C bounded-observation proposal
 
-**Status: proposal for author approval; no Track C test has been run.** The source artifact and
-its summary results were read during eligibility screening before this transform was specified.
-Any resulting Track C method comparison must therefore be labeled exploratory/post hoc, even if
-the transform is approved now.
+**Status: approved 2026-12-14; analysis is exploratory/post hoc.** The source artifact and its
+summary results were read during eligibility screening before this transform was specified.
+Therefore no resulting Track C comparison is confirmatory preregistered evidence.
 
 ## Source-eligible sweep found
 
@@ -42,8 +41,12 @@ second outcome. The inference assumes independent network initializations within
 widths, as documented by the artifact. The resulting estimand is comparative curve agreement for
 this reproduced experiment; it is not a population estimate about machine-learning claims.
 
-**Recommendation:** approve this transform for an exploratory application of every registered
-method to the same 400-value stream. It is bounded without a data-dependent clipping range and
-uses the logbook's pre-existing first-order and infinite-width comparators. The trade-off is that
-the method comparison evaluates the source's curve-ranking statement, not the magnitude of the
-finite-width correction.
+The author approved this transform for an exploratory application of every registered method to
+the same 400-value stream. Classical procedures inspect at each width endpoint (four looks), while
+e-processes are monitored after every block observation. The Beta-mixture process applies only if
+the score stream contains no exact-tie values of 0.5. Revocation uses the already-approved
+per-width Hoeffding-CS error spending of `alpha_R/20 = 0.0025` at the four observed widths, and
+checks only widths after the initial verification. The transform is bounded without a
+data-dependent clipping range and uses the logbook's pre-existing first-order and infinite-width
+comparators. It measures comparative curve agreement, not the magnitude of the finite-width
+correction.

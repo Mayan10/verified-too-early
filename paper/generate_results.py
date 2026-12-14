@@ -149,6 +149,41 @@ def _write_tables(metrics: pd.DataFrame, revocable: pd.DataFrame, noise: pd.Data
             f"[{low}, {high}] \\\\"
         )
     noise_lines.extend([r"\bottomrule", r"\end{tabular}"])
+    track_c_path = REAL / "track_c_method_results.csv"
+    track_c_lines = [
+        r"\begin{tabular}{p{0.38\linewidth}cc}",
+        r"\toprule",
+        r"Method & Crossing & Revoked later \\",
+        r"\midrule",
+    ]
+    if track_c_path.exists():
+        track_c = pd.read_csv(track_c_path)
+        method_labels = {
+            "peeking": "Naive peeking",
+            "bonferroni": "Bonferroni",
+            "pocock": "Pocock",
+            "obf": "O'Brien--Fleming",
+            "e_constant": "Constant-bet e-process",
+            "e_agrapa": "aGRAPA e-process",
+            "e_prpl": "Plug-in e-process",
+            "e_mixture": "Bet-mixture e-process",
+            "e_beta": "Beta-mixture e-process",
+        }
+        for row in track_c.itertuples(index=False):
+            crossing = (
+                f"{int(row.crossing_width_neurons)}"
+                if pd.notna(row.crossing_width_neurons)
+                else "--"
+            )
+            revoked = (
+                f"{int(row.revoked_at_later_width_neurons)}"
+                if pd.notna(row.revoked_at_later_width_neurons)
+                else "No"
+            )
+            track_c_lines.append(
+                " & ".join((method_labels[str(row.method)], crossing, revoked)) + chr(92) * 2
+            )
+    track_c_lines.extend([r"\bottomrule", r"\end{tabular}"])
     TABLES.write_text(
         "% Generated from results/ by paper/generate_results.py.\n"
         + r"\newcommand{\PrimaryResultsTable}{"
@@ -162,6 +197,10 @@ def _write_tables(metrics: pd.DataFrame, revocable: pd.DataFrame, noise: pd.Data
         + r"\newcommand{\LabelNoiseTable}{"
         + "\n"
         + "\n".join(noise_lines)
+        + "\n}\n"
+        + r"\newcommand{\TrackCMethodResultsTable}{"
+        + "\n"
+        + "\n".join(track_c_lines)
         + "\n}\n",
         encoding="utf-8",
     )
@@ -177,6 +216,8 @@ def generate() -> str:
     track_c_screen = pd.read_csv(track_c_screen_path) if track_c_screen_path.exists() else None
     track_c_review_path = REAL / "track_c_case_review.csv"
     track_c_review = pd.read_csv(track_c_review_path) if track_c_review_path.exists() else None
+    track_c_methods_path = REAL / "track_c_method_results.csv"
+    track_c_methods = pd.read_csv(track_c_methods_path) if track_c_methods_path.exists() else None
     no_effect = _metric(
         metrics, setting="no_effect", family="binary", method="e_agrapa", key="verified"
     )
@@ -202,8 +243,16 @@ def generate() -> str:
         int(track_c_screen.triage_candidate.sum()) if track_c_screen is not None else 0
     )
     source_eligible_count = (
-        int((track_c_review.status == "source_eligible_transform_pending").sum())
+        int(track_c_review.status.str.startswith("source_eligible").sum())
         if track_c_review is not None
+        else 0
+    )
+    track_c_verified_count = (
+        int((track_c_methods.status == "verified").sum()) if track_c_methods is not None else 0
+    )
+    track_c_revoked_count = (
+        int(track_c_methods.revoked_at_later_width_neurons.notna().sum())
+        if track_c_methods is not None
         else 0
     )
     lines = [
@@ -229,6 +278,8 @@ def generate() -> str:
         rf"\newcommand{{\TrackCUnresolved}}{{{unresolved:,}}}",
         rf"\newcommand{{\TrackCTriageCandidates}}{{{triage_candidate_count:,}}}",
         rf"\newcommand{{\TrackCSourceEligible}}{{{source_eligible_count:,}}}",
+        rf"\newcommand{{\TrackCVerifiedMethods}}{{{track_c_verified_count:,}}}",
+        rf"\newcommand{{\TrackCRevokedMethods}}{{{track_c_revoked_count:,}}}",
         "",
     ]
     text = "\n".join(lines)

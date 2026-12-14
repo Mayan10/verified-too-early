@@ -118,7 +118,7 @@ def extract() -> tuple[pd.DataFrame, pd.DataFrame]:
             "case_key": case_key,
             "selection_rank_sha256": rank,
             "selection_rank": 1,
-            "status": "source_eligible_transform_pending",
+            "status": "source_eligible_transform_approved_posthoc",
             "logbook_id": LOGBOOK_ID,
             "logbook_url": f"https://huggingface.co/spaces/{LOGBOOK_ID}",
             "logbook_revision": REVISION,
@@ -135,7 +135,8 @@ def extract() -> tuple[pd.DataFrame, pd.DataFrame]:
             "review_note": (
                 "Four widths and 100 raw block means per width are present. The logbook says "
                 "the actual activation is GeLU although the frozen claim text says ReLU. "
-                "No sequential methods run; transform awaits author approval."
+                "The transform was approved after the source summary had been read, so method "
+                "results are exploratory/post hoc. See the generated analysis files."
             ),
         }
     ]
@@ -182,7 +183,7 @@ def main() -> int:
     observations.to_csv(OBSERVATIONS, index=False, float_format="%.17g")
     review.to_csv(REVIEW, index=False)
     print(f"source-verified {len(observations):,} raw observations across 4 widths")
-    print(f"wrote {OBSERVATIONS} and {REVIEW}; no method comparison was run")
+    print(f"wrote {OBSERVATIONS} and {REVIEW}; this extraction step ran no methods")
     print(f"deterministic rank: {review.iloc[0].selection_rank_sha256}")
     return 0
 

@@ -96,8 +96,27 @@ We independently flip decisive labels at 5\%, 10\%, and 20\% as a sensitivity il
 \label{fig:verdict}
 \end{figure}
 
+\section{Exploratory source-checked scale sweep}
+One publicly accessible logbook exposes 100 block means of 1,000 network initializations at each of four hidden widths (32, 56, 100, and 220). We transformed each diagonal NTK block mean into a bounded indicator of whether it was closer to the source's first-order or infinite-width prediction, with exact ties mapped to 0.5. The source summary had been inspected during screening before this transform was set, so this analysis is exploratory/post hoc. The frozen claim says ReLU, while the logbook describes a GeLU experiment.
+
+On the resulting 400-value stream, \TrackCVerifiedMethods{} of the registered procedures crossed their verification thresholds; \TrackCRevokedMethods{} were later revoked by the width-local Hoeffding monitor using the approved $\alpha_R/20=0.0025$ per-width level. The four-width table reports the first crossing width and later revocation status. The left panel shows per-width score means with the separately-spent Hoeffding confidence sequences. A single selected case, found by heuristic README triage whose recall is unknown, is not a population estimate. The classical t and group-sequential results also rely on their usual sampling approximations; the e-process guarantee requires the stated bounded conditional-mean and block-independence assumptions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/track_c_case_study.pdf}
+\caption{Exploratory Track C case. Left: mean bounded closeness score by width with scale-local Hoeffding confidence sequences at $\alpha_R/20=0.0025$. Right: the width containing each method's first threshold crossing. Results are descriptive for one post hoc case.}
+\label{fig:trackc}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\TrackCMethodResultsTable
+\caption{First crossing width and subsequent revocation by method (neurons). No later-width revocation occurred.}
+\label{tab:trackc}
+\end{table}
+
 \section{Limitations and conclusion}
-The simulations establish behavior only under their registered data-generating processes. Their aggregate rates depend on the chosen mixture of fade rates, onsets, observation ranges, and sample sizes. The verdict audit uses one LLM judge, noisy labels, a coarse unvalidated text filter, and no native scale axis; labels across independent logbooks are not a sequential sample. Of the frozen logbooks, the current public-only screen retrieved \TrackCAccessible{} READMEs; \TrackCInaccessible{} returned 401 without credentials and \TrackCMissing{} were missing or unavailable at the frozen revision. Another \TrackCUnresolved{} remain unresolved after rate limiting. A broad README keyword triage flags \TrackCTriageCandidates{} repositories for manual review; it does not determine eligibility and its recall is unknown. Source review found \TrackCSourceEligible{} candidate with source-verified per-scale raw observations among those flagged READMEs. This candidate's artifact and summary were read before its bounded transform was specified, so any method comparison is exploratory/post hoc; the transform awaits author approval and no Track C method has been run. The frozen claim text says ReLU, while the source describes a GeLU experiment. Neither the heuristic screen nor this single source review supports a population claim about ML findings.
+The simulations establish behavior only under their registered data-generating processes. Their aggregate rates depend on the chosen mixture of fade rates, onsets, observation ranges, and sample sizes. The verdict audit uses one LLM judge, noisy labels, a coarse unvalidated text filter, and no native scale axis; labels across independent logbooks are not a sequential sample. Of the frozen logbooks, the current public-only screen retrieved \TrackCAccessible{} READMEs; \TrackCInaccessible{} returned 401 without credentials and \TrackCMissing{} were missing or unavailable at the frozen revision. Another \TrackCUnresolved{} remain unresolved after rate limiting. A broad README keyword triage flags \TrackCTriageCandidates{} repositories for manual review; it does not determine eligibility and its recall is unknown. Source review found \TrackCSourceEligible{} candidate with repeated per-scale block observations among those flagged READMEs. Its source and summary were read before the bounded transform was fixed, so the Track C method comparison is exploratory/post hoc. The frozen claim text says ReLU, while the source describes a GeLU experiment. Neither the heuristic screen nor this single case supports a population claim about ML findings.
 
 The operational lesson is narrow: anytime validity protects the stated null under optional stopping, while scale persistence is a different property that requires later-scale evidence and assumptions. In controlled simulations, a separately-budgeted revocation monitor can express that distinction, with an explicit multiplicity and power cost. A real-world persistence estimate requires validated scale sweeps with source-checked values.
 

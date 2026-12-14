@@ -4,7 +4,7 @@
 UV ?= uv
 RUN := $(UV) run
 
-.PHONY: setup data audit test lint format simulate revocable track-b track-c-scan track-c-triage track-c-artifacts track-c-inventory track-c-extract experiments figures readme dashboard demo replicate replicate-quick paper archive talk all
+.PHONY: setup data audit test lint format simulate revocable track-b track-c-scan track-c-triage track-c-artifacts track-c-inventory track-c-extract track-c-analyze experiments figures readme dashboard demo replicate replicate-quick paper archive talk all
 
 setup:  ## Create the virtual environment from uv.lock
 	$(UV) sync --locked
@@ -51,8 +51,11 @@ track-c-inventory:  ## Inventory schemas and hashes of fetched static artifacts
 track-c-extract:  ## Verify and extract the candidate raw Track C sweep (no tests run)
 	$(RUN) python scripts/track_c_extract.py
 
+track-c-analyze:  ## Apply the approved exploratory transform and methods to Track C
+	$(RUN) python scripts/track_c_analyze.py
+
 experiments:  ## Run the real-data experiments into results/real/
-	@echo "make experiments: blocked until the author labels the blind filter sample and source-level Track C eligibility is validated" >&2; exit 1
+	@echo "make experiments: blocked until the author labels the blind filter sample" >&2; exit 1
 
 figures:  ## Build every figure in docs/figures/ from saved results
 	$(RUN) python scripts/make_figures.py

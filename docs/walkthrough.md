@@ -65,7 +65,10 @@ coverage budget controls false revocation at any scale where the claim holds. Th
 | `results/real/track_b_claims.csv` | One row per derived claim ID, with verdict co-occurrences and judgement times. |
 | `results/real/track_b_label_noise.csv` | Variation across the registered random-flip perturbations, not a confidence interval for judge accuracy. |
 | `results/real/track_c_scale_observations.csv` | 400 source-verified raw block means from one public four-width sweep, with pinned artifact provenance and source predictions. |
-| `results/real/track_c_case_review.csv` | The candidate's SHA-256 selection rank and a same-paper duplicate exclusion; the bounded transform is pending approval. |
+| `results/real/track_c_case_review.csv` | The candidate's SHA-256 rank and a same-paper duplicate exclusion. |
+| `results/real/track_c_transformed_observations.csv` | The approved bounded closeness score for each of the 400 block observations. |
+| `results/real/track_c_method_results.csv` | First crossing widths and later-width revocation status for all applicable procedures. |
+| `results/real/track_c_scale_summary.csv` | Per-width score means and the registered Hoeffding confidence sequences. |
 | `docs/figures/*.pdf` and `*.png` | Plot exports derived from the result tables. |
 
 ## Reading Track B carefully
@@ -85,17 +88,19 @@ and recall remain pending until those labels are returned.
 `make setup` creates the locked environment. `make lint` runs Ruff, formatting checks and strict
 mypy. `make test` runs the unit and fixed-seed Monte Carlo checks. `make data audit` verifies and
 summarizes the pinned public data. `make simulate revocable track-b` produces simulation and
-descriptive verdict outputs. `make figures readme` rebuilds the plots and README. The offline TUI
+descriptive verdict outputs. `make track-c-extract track-c-analyze` verifies the pinned raw
+artifact and runs the approved exploratory analysis. `make figures readme` rebuilds the plots and README. The offline TUI
 reads those outputs; it does not fetch data. `vte replicate --quick` checks the saved-output
 pipeline in a disposable copy without downloading data or rerunning simulations. The full
-`vte replicate` still depends on completion of `make experiments`.
+`vte replicate` remains gated by the author's blind filter labels through `make experiments`.
 
-The Track C screen found one public sweep with 100 raw block means at each of four hidden widths.
-The source and summary were read during screening, before the proposed transform was written, so
-any method comparison must be labeled exploratory/post hoc. The proposal maps each `theta_00`
-block mean to whether it is closer to the source's first-order or infinite-width prediction,
-using an exact 0.5 for ties. It remains unapproved, and no method has been run. The claim says
-ReLU while the logbook source describes GeLU. A second logbook for the same paper has no
+The Track C screen found one public sweep with 100 block means of 1,000 initializations at each
+of four hidden widths. The approved transform maps each `theta_00` block mean to whether it is
+closer to the source's first-order or infinite-width prediction, with exact ties scored 0.5. The
+source and summary were read before the formula was fixed, so the method comparison is exploratory
+and post hoc. All applicable procedures were run on the same 400-value stream; no method was later
+revoked by the per-width Hoeffding monitor. This is one case, not a population estimate. The claim
+says ReLU while the logbook source describes GeLU. A second logbook for the same paper has no
 source-linked scale artifact and is excluded. The 37 README keyword flags are heuristic, so the
-screen does not establish corpus-wide recall or representativeness. Even if approved, one case is
-well below the 15-case target and supports only an exploratory case study.
+screen does not establish corpus-wide recall or representativeness; the usable case count found
+so far is well below the 15-case target.

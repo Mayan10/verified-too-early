@@ -297,21 +297,32 @@ reason before running any method on the extracted values.
 
 ### 2026-12-14: Track C raw-observation requirement (author approved)
 
-For a case to be usable by the sequential methods, require source-verified per-scale raw
-observations and a bounded transform specified before those methods are run. Aggregate means,
-standard errors, and confidence intervals alone do not qualify as observations. The author
-approved this rule on 2026-12-14. The exact transform is not yet approved; see
-`TRACK_C_TRANSFORM_PROPOSAL.md`. No Track C method has been run.
+For a case to be usable by the sequential methods, require source-verified repeated per-scale
+block observations and a bounded transform specified before those methods are run. One aggregate
+mean per scale, standard errors, and confidence intervals alone do not qualify. The author
+approved this rule on 2026-12-14.
 
-### 2026-12-14: Exploratory Track C transform proposal (approval pending)
+### 2026-12-14: Exploratory Track C transform (author approved)
 
 During source screening, one candidate was found with 100 raw block means at each of four hidden
 widths. The source and its existing summary report were read before specifying a transform.
-Therefore any method comparison using this case must be reported as exploratory/post hoc, even if
-a transform is now fixed. The proposal compares each raw diagonal NTK block mean's absolute
-distance to the first-order and infinite-width predictions, mapping closer-to-first-order to 1,
-closer-to-infinite-width to 0, and exact ties to 0.5. This rule is in
-`TRACK_C_TRANSFORM_PROPOSAL.md`; it is not used until the author approves it.
+Therefore any method comparison using this case must be reported as exploratory/post hoc, not
+confirmatory preregistered evidence. The author approved the proposed transform on 2026-12-14. For
+each stored `theta_00` block mean `y` at width `w`, set `X=1` if
+`|y-first_order(w)| < |y-infinite_width(w)|`, `X=0` if the latter is smaller, and `X=0.5` for an
+exact tie at stored full precision. Set `m0=0.5`; process the 100 blocks within each width in
+stored order, with widths 32, 56, 100, and 220 in ascending order. The primary metric is
+`theta_00`; do not analyze `theta_01`.
+
+Apply the registered bounded-data methods to the same 400-value sequence at `alpha=0.05`. The
+classical fixed-sample and group-sequential comparators inspect after each 100-observation width
+block (four looks); use one-sided t statistics for the potentially nonbinary score and four-look
+Pocock/O'Brien--Fleming boundaries with equal information increments. Monitor each e-process at
+every observation, recording its first crossing and corresponding width. Run the Beta-mixture
+e-process only if all scores are binary; otherwise mark it not applicable. For revocation, use the
+same `alpha_R/20 = 0.0025` Hoeffding CS level at each observed width, even though only four of the
+registered 20 scale budgets are used. Check for revocation only at later widths after a method's
+crossing. Report this as one descriptive case, with no population estimate.
 
 ## Metrics
 

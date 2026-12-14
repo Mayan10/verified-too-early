@@ -284,7 +284,17 @@ class Dashboard(App[None]):
         source_eligible = 0
         if review_path.exists():
             review = pd.read_csv(review_path)
-            source_eligible = int((review.status == "source_eligible_transform_pending").sum())
+            source_eligible = int(review.status.str.startswith("source_eligible").sum())
+        method_path = self.root / "real" / "track_c_method_results.csv"
+        method_summary = "No method comparison is available yet."
+        if method_path.exists():
+            methods = pd.read_csv(method_path)
+            verified = int((methods.status == "verified").sum())
+            revoked = int(methods.revoked_at_later_width_neurons.notna().sum())
+            method_summary = (
+                f"{verified} registered procedures crossed; {revoked} were later revoked "
+                "in this one post hoc case."
+            )
         unresolved = sum(
             int(counts.get(name, 0)) for name in ("not_attempted", "rate_limited", "retryable")
         )
@@ -297,8 +307,7 @@ class Dashboard(App[None]):
             f"{unresolved:,}.\n\n"
             f"README keyword triage flagged {candidates} potential artifact repositories. "
             f"Source review found {source_eligible} candidate with raw per-scale observations. "
-            "The transform is pending approval; no Track C method has run. The keyword triage "
-            "is heuristic and its recall is unknown."
+            f"{method_summary} The keyword triage is heuristic and its recall is unknown."
         )
 
     def _setup_track_c(self) -> None:

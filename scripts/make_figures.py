@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
+from matplotlib.ticker import FixedFormatter, FixedLocator, NullLocator
 from textual.widgets import TabbedContent
 
 from verified_too_early.config import RESULTS_DIR, ROOT
@@ -515,6 +516,92 @@ def verdict_audit() -> None:
     _save(fig, "verdict_audit")
 
 
+def track_c_case_study() -> None:
+    """Plot the one source-checked case without implying population-level uncertainty."""
+    real_dir = RESULTS_DIR / "real"
+    scale_path = real_dir / "track_c_scale_summary.csv"
+    method_path = real_dir / "track_c_method_results.csv"
+    if not scale_path.exists() or not method_path.exists():
+        return
+    scale = pd.read_csv(scale_path)
+    methods = pd.read_csv(method_path)
+    fig, axes = plt.subplots(1, 2, figsize=(6.7, 2.8), gridspec_kw={"width_ratios": [1, 1.45]})
+
+    axes[0].set_xscale("log")
+    axes[0].errorbar(
+        scale.axis_value_neurons,
+        scale.mean_transformed_value,
+        yerr=[
+            scale.mean_transformed_value - scale.hoeffding_cs_lower_at_100,
+            scale.hoeffding_cs_upper_at_100 - scale.mean_transformed_value,
+        ],
+        fmt="o-",
+        color="#332288",
+        ms=3.5,
+        capsize=2,
+    )
+    axes[0].axhline(0.5, color="#777777", ls="--", lw=0.8)
+    axes[0].set(
+        xlabel="Hidden width (neurons; log scale)",
+        ylabel="Mean closeness score",
+        ylim=(0, 1),
+        title="Observed block scores",
+    )
+    axes[0].grid(axis="y", color="#dddddd", lw=0.5)
+
+    method_order = [
+        "peeking",
+        "bonferroni",
+        "pocock",
+        "obf",
+        "e_constant",
+        "e_agrapa",
+        "e_prpl",
+        "e_mixture",
+        "e_beta",
+    ]
+    visible = methods[methods.status != "not_applicable"].set_index("method").reindex(method_order)
+    y = np.arange(len(method_order))
+    for yi, method in zip(y, method_order, strict=True):
+        row = visible.loc[method]
+        if pd.isna(row.crossing_width_neurons):
+            axes[1].text(0.02, yi, "no crossing", va="center", fontsize=6)
+            continue
+        width = float(row.crossing_width_neurons)
+        axes[1].scatter(width, yi, color=COLORS[method], marker="o", s=24, zorder=3)
+        if pd.notna(row.revoked_at_later_width_neurons):
+            axes[1].scatter(
+                float(row.revoked_at_later_width_neurons),
+                yi,
+                color="#CC6677",
+                marker="x",
+                s=28,
+                zorder=4,
+            )
+    axes[1].set_xscale("log")
+    width_ticks = scale.axis_value_neurons.to_numpy(dtype=float)
+    width_labels = [str(int(x)) for x in width_ticks]
+    for ax in axes:
+        ax.xaxis.set_major_locator(FixedLocator([float(x) for x in width_ticks]))
+        ax.xaxis.set_major_formatter(FixedFormatter(width_labels))
+        ax.xaxis.set_minor_locator(NullLocator())
+    axes[1].set_yticks(y, [LABELS[m].replace("E-process: ", "E: ") for m in method_order])
+    axes[1].set_xlim(27, 260)
+    axes[1].set_xlabel("Width where first verified (neurons)")
+    axes[1].set_title("First crossing by method")
+    axes[1].grid(axis="x", color="#dddddd", lw=0.5)
+    fig.suptitle("Exploratory Track C case: one sweep, four widths")
+    fig.text(
+        0.5,
+        0.005,
+        "Intervals: per-width Hoeffding CS at alpha=0.0025; one case, not a population estimate.",
+        ha="center",
+        fontsize=6.5,
+    )
+    fig.tight_layout(rect=(0, 0.05, 1, 0.94))
+    _save(fig, "track_c_case_study")
+
+
 async def _capture_dashboard_screens() -> None:
     app = Dashboard(RESULTS_DIR)
     async with app.run_test(size=(120, 40)) as pilot:
@@ -550,6 +637,7 @@ def main() -> int:
     robustness(metrics)
     revocable()
     verdict_audit()
+    track_c_case_study()
     dashboard_screenshots()
     real_dir = RESULTS_DIR / "real"
     if not real_dir.exists():
