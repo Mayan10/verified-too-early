@@ -13,6 +13,7 @@ dependencies = [
     "pandas>=2.1",
     "matplotlib>=3.8",
     "huggingface-hub>=0.24",
+    "textual>=0.80",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -24,6 +25,9 @@ classifiers = [
 
 [project.urls]
 Repository = "https://github.com/Mayan10/verified-too-early"
+
+[project.scripts]
+vte = "verified_too_early.cli:main"
 
 [dependency-groups]
 dev = [
